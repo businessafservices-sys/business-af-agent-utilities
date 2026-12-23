@@ -1,45 +1,28 @@
-# Business AF — Agent Utilities
+# Business AF Agent Utilities
 
-Pay-per-request HTTP utilities for AI agents, automation services and developers.
+Pay-per-call HTTP validation tools for autonomous workflows, AI agents, and developers. [Live API](https://business-af-agent-utilities.risskit20.workers.dev/) · [OpenAPI](https://business-af-agent-utilities.risskit20.workers.dev/openapi.json) · [Agent guide](https://business-af-agent-utilities.risskit20.workers.dev/llms.txt).
 
-- **Live service:** https://business-af-agent-utilities.risskit20.workers.dev/
-- **Payment:** x402, USDC on Base (mainnet)
-- **Status:** public pilot; independent paid settlement verification is pending.
-- **Business contact:** businessaf.services@gmail.com
+**Payment:** x402 with native USDC on Base mainnet. Owner-funded live settlement test passed for ReceiptVerify; independent customer purchases have not been verified. Solana is being developed but is not yet available.
 
-## ReceiptVerify
+| POST endpoint | Price (USDC) | Use |
+|---|---:|---|
+| `/v1/receipt` | 0.03 | Match up to 5 finalized Base native USDC receipts |
+| `/v1/invoice` | 0.03 | Reconcile invoice totals |
+| `/v1/batch` | 0.10 | Check 4–25 invoices and duplicate references |
+| `/v1/clean` | 0.02 | Trim and deduplicate records |
+| `/v1/schema` | 0.01 | Validate JSON against supported schema constraints |
+| `/v1/file` | 0.05 | Inspect small file structure, not malware |
+| `/v1/math` | 0.02 | Exact decimal arithmetic |
+| `/v1/data` | 0.02 | Validate fields and duplicate IDs |
 
-Reconcile one to five finalized native USDC transfers on Base against expected payer, recipient, amount and optional event log index. Use this when an automated workflow needs on-chain evidence of a payment rather than trusting a transaction hash alone.
+## Start without spending
 
-| Endpoint | Method | Advertised price |
-| --- | --- | --- |
-| `/v1/receipt` | POST | 0.03 USDC per batch |
-
-Request example (historical public on-chain data; not an instruction to transfer funds):
-
-```json
-{
-  "payments": [{
-    "tx_hash": "0x791d72adcb55d50d77970f28a6d60a488e85a82323582fcf4ad97015ed13153f",
-    "payer": "0x1601843c5e9bc251a3272907010afa41fa18347e",
-    "recipient": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
-    "amount_base_units": "1001297861",
-    "log_index": 515
-  }]
-}
+```sh
+curl https://business-af-agent-utilities.risskit20.workers.dev/demo/receipt
+curl https://business-af-agent-utilities.risskit20.workers.dev/receipt/probe
+curl https://business-af-agent-utilities.risskit20.workers.dev/quote/math
 ```
 
-## Integration workflow
+Use the free `/agent/match`, `/preflight/{id}`, and `/plan/invoices` helpers to select and budget a tool before sending a paid request. The actual HTTP 402 challenge is authoritative for price, asset, recipient and network. Use an authorized x402 client, cap spend, and retain the settlement receipt. No confidential data during the pilot. Receipt verification is RPC-reported finalized Base native USDC evidence; it does not establish identity, service delivery, ownership, or sanctions compliance. Do not submit a new authorization when settlement is uncertain.
 
-1. Start at the service homepage and inspect the current API documentation and pricing.
-2. Send an unpaid request to obtain the HTTP 402 challenge.
-3. Inspect the actual payment requirements, network, asset, amount and recipient. Use an x402-compatible client only if the user or agent's configured budget authorizes the payment.
-4. Validate returned evidence against your expected transfer; handle pending, unavailable or inconsistent data explicitly.
-
-Do not retry payment blindly. Verify settlement before purchasing again. Never provide private keys or seed phrases to this service. The server is the source of truth for current routes, quotes and limits.
-
-## Feedback
-
-Open an issue for integration questions or email businessaf.services@gmail.com. Please include the endpoint and a redacted response, never wallet secrets or credentials.
-
-This repository contains public integration documentation, not the proprietary server implementation.
+Questions: businessaf.services@gmail.com. This repository contains public integration documentation, not the proprietary server implementation.

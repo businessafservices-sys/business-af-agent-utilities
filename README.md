@@ -15,6 +15,10 @@ Pay-per-call HTTP validation tools for autonomous workflows, AI agents, and deve
 | `/v1/math` | 0.02 | Exact decimal arithmetic |
 | `/v1/data` | 0.02 | Validate fields and duplicate IDs |
 
+## Machine-readable marketplace discovery
+
+[Agent402 seller index](https://agent402.tools/api/index?seller=business-af-agent-utilities.risskit20.workers.dev) reports all eight paid routes and their current routing verdicts. Its low-price, unproven execution lane may let an authorized buyer use individual checks before the standard settlement-history threshold has been met. Check the live index for eligibility; marketplace indexing is not a partnership, endorsement, or proof of customer sales. For repeat workflows, the direct API remains available at the prices above.
+
 ## Start without spending
 
 ```sh

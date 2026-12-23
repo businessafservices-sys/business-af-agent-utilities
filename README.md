@@ -25,4 +25,27 @@ curl https://business-af-agent-utilities.risskit20.workers.dev/quote/math
 
 Use the free `/agent/match`, `/preflight/{id}`, and `/plan/invoices` helpers to select and budget a tool before sending a paid request. The actual HTTP 402 challenge is authoritative for price, asset, recipient and network. Use an authorized x402 client, cap spend, and retain the settlement receipt. No confidential data during the pilot. Receipt verification is RPC-reported finalized Base native USDC evidence; it does not establish identity, service delivery, ownership, or sanctions compliance. Do not submit a new authorization when settlement is uncertain.
 
+## Integration recipe: recurring x402 payment reconciliation
+
+For a platform that already receives payment receipts, use this as a separate check before marking a payment reconciled. Keep a local ledger of expected payer, recipient, token and amount; do not infer the expected values from the transaction being checked.
+
+1. **Free smoke test:** GET `/receipt/probe` uses a fixed historical public transfer and tests real RPC connectivity. GET `/demo/receipt` is only a synthetic example.
+2. **Prepare the job:** group up to 5 Base native USDC transfers per request, with exact integer amounts in millionths of USDC. POST the same body to `/preflight/receipt` for free input validation. Preflight alone does not check the chain.
+3. **Budget:** at the current advertised $0.03 per request, 100 transfers in full groups of five are $0.60, versus $3.00 in single-transfer requests. Set a daily ceiling in your own scheduler and confirm actual 402 terms before signing. A completed negative result is still a paid check.
+4. **Run:** an authorized x402 buyer can use the CLI below (Bash; Node/npm and a funded AgentCash wallet required). This is an optional paid call, not an automatic test. The public historical example intentionally uses no customer data.
+
+```bash
+# Free: inspect the supported input contract
+npx agentcash@latest check https://business-af-agent-utilities.risskit20.workers.dev/v1/receipt
+# Optional: only if you approve a $0.03 USDC payment
+npx agentcash@latest fetch https://business-af-agent-utilities.risskit20.workers.dev/v1/receipt \\
+  -m POST -b '{"payments":[{"tx_hash":"0x791d72adcb55d50d77970f28a6d60a488e85a82323582fcf4ad97015ed13153f","payer":"0x1601843c5e9bc251a3272907010afa41fa18347e","recipient":"0x8f10b468b06c6fd214b65f87778827f7d113f996","amount_base_units":"1001297861"}]}' \\
+  --payment-protocol x402 --payment-network base --max-amount 0.03
+````
+
+5. **Record and reconcile:** check each returned payment's `passed`, `decision` and `dedup_key`; persist the unique chain/transaction/log identifier, expected record and verification output. Reject mismatches, hold unavailable or uncertain results for review, and prevent duplicate posting across runs using a database unique constraint. Reconcile the fee for this API call separately from the transaction being checked. Do not blindly retry a paid request after an uncertain settlement or sign a replacement authorization.
+6. **Schedule safely:** run only on newly received or explicitly queued records. Stop at your daily budget, and require human review for discrepancies and unresolved settlements. This API is an independent check relative to your application's own ledger, not independent cryptographic proof from multiple providers. It cannot establish customer identity, service delivery, compliance or ownership.
+
+This recipe uses the live Base service; it is not a claim that a third-party scheduler or buyer has adopted it. Solana payment support is not live.
+
 Questions: businessaf.services@gmail.com. This repository contains public integration documentation, not the proprietary server implementation.

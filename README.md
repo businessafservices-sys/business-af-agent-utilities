@@ -2,6 +2,10 @@
 
 **Verify a USDC transfer on Base and reconcile autonomous AI payment receipts.** ReceiptVerify AF is our flagship non-custodial Base USDC reconciliation API, backed by seven additional pay-per-call validation tools. [Integration guide and settlement evidence](docs/receiptverify-integration-and-evidence.md). [Live API](https://business-af-agent-utilities.risskit20.workers.dev/) · [OpenAPI](https://business-af-agent-utilities.risskit20.workers.dev/openapi.json) · [Agent guide](https://business-af-agent-utilities.risskit20.workers.dev/llms.txt).
 
+**Building an agent or payment workflow?** [Join our free five-minute developer evaluation](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1). No wallet, signup, payment, or confidential data required for the reference exercise. We are seeking five independent evaluators and candid integration feedback.
+
+**Invoice automation:** at the advertised $0.10 per 25-invoice full batch, 1,000 invoices cost $4 in API calls (40 batches). A $50 discrepancy, if detected and prevented, would cover the API charge for 12,500 invoices at that utilization; detection and recovery are not guaranteed. [Try a synthetic invoice-batch demo free](https://business-af-agent-utilities.risskit20.workers.dev/demo/batch).
+
 **Payment:** x402 with native USDC on Base mainnet. All eight Business AF routes passed owner-funded Coinbase CDP live settlement and public validation; all eight are indexed in public Bazaar. No independent customer purchases verified; curated inclusion pending. Solana is being developed but is not yet available.
 
 | POST endpoint | Price (USDC) | Use |

@@ -9,15 +9,22 @@ const chain = "eip155:8453";
 const asset = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
 const lower = x => typeof x === "string" ? x.toLowerCase() : "";
 const hold = reason => ({ action: "hold", reason });
+const isAddr = x => typeof x === "string" && /^0x[0-9a-fA-F]{40}$/.test(x);
+const isHash = x => typeof x === "string" && /^0x[0-9a-fA-F]{64}$/.test(x);
+const isAmount = x => typeof x === "string" && /^(0|[1-9][0-9]*)$/.test(x);
 
 // Example for a single expected transfer. For batches, match by exact inputs,
 // check count/uniqueness, and apply a transactional durable unique constraint.
 export function decide(expected, report, seen = new Set()) {
+  if (!expected || !isHash(expected.tx_hash) || !isAddr(expected.payer) ||
+      !isAddr(expected.recipient) || !isAmount(expected.amount_base_units) ||
+      (expected.log_index !== undefined && (!Number.isSafeInteger(expected.log_index) || expected.log_index < 0)))
+    return hold("invalid_expectation");
   if (report?.network !== chain || lower(report.asset) !== asset ||
       report.passed !== true || !Array.isArray(report.issues) || report.issues.length ||
       !Array.isArray(report.payments) || report.payments.length !== 1) return hold("report_not_clean");
   const p = report.payments[0];
-  if (p.passed !== true || p.decision !== "matched_finalized" ||
+  if (!p || p.passed !== true || p.decision !== "matched_finalized" ||
       lower(p.tx_hash) !== lower(expected.tx_hash) ||
       lower(p.payer) !== lower(expected.payer) ||
       lower(p.recipient) !== lower(expected.recipient) ||
@@ -43,7 +50,11 @@ function offline() {
   assert.equal(decide(e,{...r,payments:[{...p,log_index:0}]}).action,"hold");
   assert.equal(decide(e,{...r,network:"eip155:84532"}).action,"hold");
   assert.equal(decide(e,{...r,payments:[]}).action,"hold");
-  console.log("7/7 offline ledger decision checks passed (synthetic only).");
+  assert.equal(decide(e,{...r,payments:[null]}).action,"hold");
+  assert.equal(decide({...e,tx_hash:undefined},r).action,"hold");
+  assert.equal(decide({...e,amount_base_units:"1.5"},r).action,"hold");
+  assert.equal(decide(e,{...r,payments:[{...p,dedup_key:"invalid"}]}).action,"hold");
+  console.log("11/11 offline ledger decision checks passed (synthetic only).");
 }
 async function live() {
   const c = new Client({timeoutMs:30000,fetchImpl:async (url,init)=>{

@@ -1,8 +1,8 @@
 # Business AF Agent Utilities
 
-Pay-per-call HTTP validation tools for autonomous workflows, AI agents, and developers. [Live API](https://business-af-agent-utilities.risskit20.workers.dev/) · [OpenAPI](https://business-af-agent-utilities.risskit20.workers.dev/openapi.json) · [Agent guide](https://business-af-agent-utilities.risskit20.workers.dev/llms.txt).
+**Independent payment verification for autonomous AI payment systems.** ReceiptVerify AF is our flagship non-custodial Base USDC reconciliation API, backed by seven additional pay-per-call validation tools. [Integration guide and settlement evidence](docs/receiptverify-integration-and-evidence.md). [Live API](https://business-af-agent-utilities.risskit20.workers.dev/) · [OpenAPI](https://business-af-agent-utilities.risskit20.workers.dev/openapi.json) · [Agent guide](https://business-af-agent-utilities.risskit20.workers.dev/llms.txt).
 
-**Payment:** x402 with native USDC on Base mainnet. Owner-funded live settlement test passed for ReceiptVerify; independent customer purchases have not been verified. Solana is being developed but is not yet available.
+**Payment:** x402 with native USDC on Base mainnet. All eight Business AF routes passed owner-funded Coinbase CDP live settlement and public validation; all eight are indexed in public Bazaar. No independent customer purchases verified; curated inclusion pending. Solana is being developed but is not yet available.
 
 | POST endpoint | Price (USDC) | Use |
 |---|---:|---|
@@ -33,7 +33,7 @@ Use the free `/agent/match`, `/preflight/{id}`, and `/plan/invoices` helpers to 
 
 For a platform that already receives payment receipts, use this as a separate check before marking a payment reconciled. Keep a local ledger of expected payer, recipient, token and amount; do not infer the expected values from the transaction being checked.
 
-1. **Free smoke test:** GET `/receipt/probe` uses a fixed historical public transfer and tests real RPC connectivity. GET `/demo/receipt` is only a synthetic example.
+1. **Free smoke test:** GET `/receipt/probe` uses a fixed historical public transfer and tests real RPC connectivity. GET `/demo/receipt` is only a synthetic example. GET `/receipt/two-source-probe` demonstrates the optional two-source evidence policy.
 2. **Prepare the job:** group up to 5 Base native USDC transfers per request, with exact integer amounts in millionths of USDC. POST the same body to `/preflight/receipt` for free input validation. Preflight alone does not check the chain.
 3. **Budget:** at the current advertised $0.03 per request, 100 transfers in full groups of five are $0.60, versus $3.00 in single-transfer requests. Set a daily ceiling in your own scheduler and confirm actual 402 terms before signing. A completed negative result is still a paid check.
 4. **Run:** an authorized x402 buyer can use the CLI below (Bash; Node/npm and a funded AgentCash wallet required). This is an optional paid call, not an automatic test. The public historical example intentionally uses no customer data.

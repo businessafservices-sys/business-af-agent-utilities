@@ -7,14 +7,20 @@ name = "businessaf-agent-sdk"
 version = "0.1.0"
 description = "Explicitly authorized x402 client and read-only MCP tools for Business AF and ChainPulse"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["mcp>=1.29,<2"]
 readme = "README.md"
+
+[project.urls]
+Homepage = "https://business-af-agent-utilities.risskit20.workers.dev/"
+Repository = "https://github.com/businessafservices-sys/business-af-agent-utilities"
+Documentation = "https://github.com/businessafservices-sys/business-af-agent-utilities/tree/main/integration-kit"
 
 [project.optional-dependencies]
 mcp = ["mcp>=1.29,<2"]
 
 [project.scripts]
 businessaf-mcp = "businessaf.mcp_server:main"
+businessaf-agent-sdk = "businessaf.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

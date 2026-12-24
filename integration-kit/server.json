@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.businessafservices-sys/businessaf-agent-sdk",
+  "title": "Business AF and ChainPulse (no spend)",
+  "description": "Free Base USDC receipt probes, preflight, transaction previews and unsigned x402 quotes.",
+  "repository": {
+    "url": "https://github.com/businessafservices-sys/business-af-agent-utilities",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "businessaf-agent-sdk",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

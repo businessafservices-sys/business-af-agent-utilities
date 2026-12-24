@@ -101,3 +101,9 @@ cd javascript && npm test
 ```
 
 MCP tests require the optional MCP dependency. Test suites mock signed settlement; they do not charge a wallet. Live smoke tests only make unsigned calls. See [402flow evaluation](examples/402flow-evaluation.md) for integration criteria. Send feedback to businessaf.services@gmail.com.
+
+## Registry publication preparation
+
+The Python distribution now includes its MCP runtime dependency and executable alias `businessaf-agent-sdk` for simple stdio launch. The registry manifest is `server.json`. The prior GitHub beta remains unchanged. Registry availability must be verified before using registry install commands.
+
+Maintainer-only: configure a pending PyPI Trusted Publisher for project `businessaf-agent-sdk`, GitHub owner `businessafservices-sys`, repository `business-af-agent-utilities`, workflow `publish-pypi.yml`, environment `pypi`. Run the manual PyPI workflow only after authentication. First npm publication requires an authenticated npm account with 2FA; publish the JavaScript package using the beta dist-tag. After confirming both public version 0.1.0 releases and ownership, the manual MCP workflow can register `io.github.businessafservices-sys/businessaf-agent-sdk` via GitHub OIDC. No payment API is involved.

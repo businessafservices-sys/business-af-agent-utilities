@@ -4,7 +4,34 @@
   "type": "module",
   "description": "Explicitly authorized x402 SDK for Business AF and ChainPulse",
   "exports": "./index.mjs",
-  "engines": {"node": ">=20"},
-  "scripts": {"test": "node --test test.mjs"},
-  "files": ["index.mjs", "README.md"]
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/businessafservices-sys/business-af-agent-utilities.git",
+    "directory": "integration-kit/javascript"
+  },
+  "homepage": "https://business-af-agent-utilities.risskit20.workers.dev/",
+  "bugs": {
+    "url": "https://github.com/businessafservices-sys/business-af-agent-utilities/issues"
+  },
+  "keywords": [
+    "x402",
+    "usdc",
+    "payment-reconciliation",
+    "ai-agents",
+    "base"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

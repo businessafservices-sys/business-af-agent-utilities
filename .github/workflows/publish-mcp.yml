@@ -1,0 +1,30 @@
+name: Publish no-spend MCP server
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Require both exact public SDK releases and PyPI ownership marker
+        run: |
+          curl --fail --silent --show-error https://pypi.org/pypi/businessaf-agent-sdk/0.1.0/json > /tmp/pypi.json
+          curl --fail --silent --show-error https://registry.npmjs.org/businessaf-agent-sdk/0.1.0 > /tmp/npm.json
+          python -c 'import json; p=json.load(open("/tmp/pypi.json")); n=json.load(open("/tmp/npm.json")); assert "mcp-name: io.github.businessafservices-sys/businessaf-agent-sdk" in p["info"]["description"]; assert n["version"]=="0.1.0"; assert "github.com/businessafservices-sys/business-af-agent-utilities" in n["repository"]["url"]'
+      - name: Download verified official publisher
+        run: |
+          curl --fail --silent --show-error --location https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz -o /tmp/mcp-publisher.tar.gz
+          echo '19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821  /tmp/mcp-publisher.tar.gz' | sha256sum --check
+          tar -xzf /tmp/mcp-publisher.tar.gz -C /tmp
+          install /tmp/mcp-publisher /usr/local/bin/mcp-publisher
+      - name: Publish using repository OIDC identity
+        working-directory: integration-kit
+        run: |
+          mcp-publisher login github-oidc
+          mcp-publisher publish

@@ -1,6 +1,6 @@
 # Business AF Agent Utilities
 
-**Independent payment verification for autonomous AI payment systems.** ReceiptVerify AF is our flagship non-custodial Base USDC reconciliation API, backed by seven additional pay-per-call validation tools. [Integration guide and settlement evidence](docs/receiptverify-integration-and-evidence.md). [Live API](https://business-af-agent-utilities.risskit20.workers.dev/) · [OpenAPI](https://business-af-agent-utilities.risskit20.workers.dev/openapi.json) · [Agent guide](https://business-af-agent-utilities.risskit20.workers.dev/llms.txt).
+**Verify a USDC transfer on Base and reconcile autonomous AI payment receipts.** ReceiptVerify AF is our flagship non-custodial Base USDC reconciliation API, backed by seven additional pay-per-call validation tools. [Integration guide and settlement evidence](docs/receiptverify-integration-and-evidence.md). [Live API](https://business-af-agent-utilities.risskit20.workers.dev/) · [OpenAPI](https://business-af-agent-utilities.risskit20.workers.dev/openapi.json) · [Agent guide](https://business-af-agent-utilities.risskit20.workers.dev/llms.txt).
 
 **Payment:** x402 with native USDC on Base mainnet. All eight Business AF routes passed owner-funded Coinbase CDP live settlement and public validation; all eight are indexed in public Bazaar. No independent customer purchases verified; curated inclusion pending. Solana is being developed but is not yet available.
 
@@ -14,6 +14,14 @@
 | `/v1/file` | 0.05 | Inspect small file structure, not malware |
 | `/v1/math` | 0.02 | Exact decimal arithmetic |
 | `/v1/data` | 0.02 | Validate fields and duplicate IDs |
+
+## Choose the right financial verification or validation API
+
+- **Verify a USDC transfer / reconcile an x402 receipt:** use `/v1/receipt` for 1–5 finalized native USDC transfers matched against independently recorded payer, recipient and exact integer amount. Optional two-source RPC agreement; no signing or custody. A blockchain transfer match is not proof of delivery or customer identity.
+- **Validate invoice totals or check duplicate invoice references:** use `/v1/invoice` for one invoice and `/v1/batch` for 4–25 invoices. Recalculate arithmetic; do not infer tax rates, bank settlement or fraudulent intent.
+- **Deduplicate or validate JSON records:** use `/v1/clean` to trim whitespace and remove exact duplicates; `/v1/data` to report missing fields, type mismatches and duplicate IDs without modifying records; `/v1/schema` to check supported JSON schema constraints.
+- **File integrity or exact decimal arithmetic:** use `/v1/file` to check basic file structure and obtain SHA-256, not malware detection; `/v1/math` to check sums, differences or products using decimal strings.
+- **Decode a mined Base transaction hash without matching an expected ledger entry:** use [ChainPulse Intelligence](https://github.com/businessafservices-sys/chainpulse-intelligence) for status, fee components, observed confirmations and transfer events, not a finalized reconciliation verdict.
 
 ## Machine-readable marketplace discovery
 
@@ -45,7 +53,7 @@ npx agentcash@latest check https://business-af-agent-utilities.risskit20.workers
 npx agentcash@latest fetch https://business-af-agent-utilities.risskit20.workers.dev/v1/receipt \\
   -m POST -b '{"payments":[{"tx_hash":"0x791d72adcb55d50d77970f28a6d60a488e85a82323582fcf4ad97015ed13153f","payer":"0x1601843c5e9bc251a3272907010afa41fa18347e","recipient":"0x8f10b468b06c6fd214b65f87778827f7d113f996","amount_base_units":"1001297861"}]}' \\
   --payment-protocol x402 --payment-network base --max-amount 0.03
-````
+```
 
 5. **Record and reconcile:** check each returned payment's `passed`, `decision` and `dedup_key`; persist the unique chain/transaction/log identifier, expected record and verification output. Reject mismatches, hold unavailable or uncertain results for review, and prevent duplicate posting across runs using a database unique constraint. Reconcile the fee for this API call separately from the transaction being checked. Do not blindly retry a paid request after an uncertain settlement or sign a replacement authorization.
 6. **Schedule safely:** run only on newly received or explicitly queued records. Stop at your daily budget, and require human review for discrepancies and unresolved settlements. This API is an independent check relative to your application's own ledger, not independent cryptographic proof from multiple providers. It cannot establish customer identity, service delivery, compliance or ownership.

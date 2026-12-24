@@ -1,0 +1,10 @@
+{
+  "name": "businessaf-agent-sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Explicitly authorized x402 SDK for Business AF and ChainPulse",
+  "exports": "./index.mjs",
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node --test test.mjs"},
+  "files": ["index.mjs", "README.md"]
+}

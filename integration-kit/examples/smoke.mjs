@@ -1,0 +1,11 @@
+import {readFile} from "node:fs/promises";
+import {Client} from "../javascript/index.mjs";
+const data=JSON.parse(await readFile(new URL("receipt.json",import.meta.url),"utf8"));
+const c=new Client({timeoutMs:90000});
+console.log("Business AF", (await c.openapi()).info.version);
+console.log("ChainPulse", (await c.openapi("chainpulse")).info.version);
+console.log("Receipt demo",(await c.demo("receipt")).mode);
+console.log("Receipt preflight",await c.preflight("receipt",data));
+console.log("Chain head",await c.chainHead());
+console.log("Receipt unsigned quote",(await c.prepare("receipt",data)).amountAtomic);
+console.log("ChainPulse unsigned quote",(await c.prepare("chain_report",{hash:data.payments[0].tx_hash})).amountAtomic);

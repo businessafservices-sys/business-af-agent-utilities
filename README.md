@@ -53,3 +53,7 @@ npx agentcash@latest fetch https://business-af-agent-utilities.risskit20.workers
 This recipe uses the live Base service; it is not a claim that a third-party scheduler or buyer has adopted it. Solana payment support is not live.
 
 Questions: businessaf.services@gmail.com. This repository contains public integration documentation, not the proprietary server implementation.
+
+## Developer SDKs and MCP
+
+[Python, JavaScript and no-spend MCP integration kit](integration-kit/README.md) — free smoke tests, explicit payment safeguards, and ReceiptVerify reconciliation examples.

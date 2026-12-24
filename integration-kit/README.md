@@ -60,6 +60,19 @@ console.log(q.amountAtomic);
 
 Unsigned quotes and preflight do not verify a customer's payment or guarantee future settlement. The probe checks a fixed historical public transaction. The demo uses synthetic data. ChainPulse preview reports mined observations, not a finality guarantee.
 
+## No-spend reconciliation review example
+
+From the cloned integration kit, run:
+
+```sh
+node examples/receipt-ledger-review.mjs          # 11 synthetic decision checks; no network
+node examples/receipt-ledger-review.mjs --live   # free probes, preflight, unsigned quote and preview
+```
+
+The example holds malformed expectations, wrong network, failed or incomplete matches, amount/log mismatches and duplicate keys. A positive match is **only a candidate for review**, not an automatic ledger posting. The application must verify required source policy, finalized block evidence and a separately recorded authorized expectation, then enforce the deduplication key with a durable transactional unique constraint. The live mode confirms the fixed public reference and quote; it does not verify a customer's transfer, sign a payment or call a paid route with a signature. It is not a production accounting engine.
+
+Verified December 23, 2026 Arizona time: 11/11 synthetic checks, plus successful free two-source reference, preflight (charge 0), unsigned 30,000 atomic USDC quote and ChainPulse preview. No funds moved.
+
 ## Paid integration (explicit opt-in only)
 
 These SDKs do not create wallets, sign, manage secrets, automatically spend, or auto-retry. Use an approved external x402 v2 exact Base EIP-3009 signer. Inspect the live quote, exact serialized request body, merchant, network, price and authorization before signing. The caller supplies the base64 x402 PaymentPayload to `submit` with `authorize=True, max_atomic=30000` (Python) or `{authorize:true,maxAtomic:30000}` (JS) for a 3-cent receipt. **No paid call was made to test this SDK**. The signed path is mock-tested only; the production endpoints previously accepted separately owner-funded Coinbase pilot purchases.

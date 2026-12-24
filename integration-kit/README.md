@@ -1,6 +1,14 @@
 # Business AF × ChainPulse developer integration kit (0.1.0 beta)
 
-Python and Node.js clients for ten x402 APIs plus a no-spend local MCP server. Built for independent, non-custodial payment reconciliation in autonomous workflows. This is a source distribution, not a hosted MCP service or production guarantee.
+Python and Node.js clients for ten x402 APIs plus a no-spend local MCP server. Built for independent, non-custodial payment reconciliation in autonomous workflows. These are public beta packages, not a hosted MCP service or production guarantee.
+
+## Public developer distribution — v0.1.0
+
+- [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.0/) — `python -m pip install businessaf-agent-sdk==0.1.0`
+- [JavaScript SDK on npm](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) — `npm install businessaf-agent-sdk@beta` (currently resolves to 0.1.0; pin `@0.1.0` for reproducible installs).
+- [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active v0.1.0; local stdio, free-only tools.
+
+The shared SDK covers both APIs. It does not sign transactions or automatically spend; paid submissions require an external authorized signer and an explicit cap. The MCP server exposes free tools and unsigned quotes only. Public registry availability is not an endorsement, hosted MCP service, customer adoption, or production SLA.
 
 ## Install from GitHub
 
@@ -16,7 +24,7 @@ python -m pip install './python[mcp]'
 cd javascript && npm test && cd ..
 ```
 
-Python can also be installed with `pip install 'git+https://github.com/businessafservices-sys/business-af-agent-utilities.git#subdirectory=integration-kit/python'`; pin a commit for production evaluation. JavaScript can be imported directly or installed from the local javascript directory. No PyPI/npm registry release yet.
+Python can also be installed with `pip install 'git+https://github.com/businessafservices-sys/business-af-agent-utilities.git#subdirectory=integration-kit/python'`; pin a commit for production evaluation. JavaScript can be imported directly or installed from the local javascript directory. Both registry packages are available at version 0.1.0 as linked above.
 
 ## Start free (no wallet needed)
 
@@ -85,13 +93,13 @@ Native USDC on Base mainnet only, 1 USDC = 1,000,000 atomic units. Prices pinned
 
 ## MCP (local stdio, free-only)
 
-Install the Python optional dependency as above. Configure a compatible local MCP client:
+Install the published Python package (the MCP runtime dependency is included), or install from GitHub as above. Configure a compatible local MCP client:
 
 ```json
 {"mcpServers":{"businessaf":{"command":"businessaf-mcp","args":[]}}}
 ```
 
-Use an absolute path to the virtual environment executable if needed. The server exposes catalog, receipt_reference, receipt_status, business_demo, business_preflight, chain_head, chain_preview and payment_quote. None can sign or submit a payment. Network requests go only to the two published service origins; public/synthetic inputs recommended. If the free server is blocked or unavailable, report the error and stop. No HTTP remote endpoint, registry listing or ChatGPT installation is implied.
+Use an absolute path to the virtual environment executable if needed. The server exposes catalog, receipt_reference, receipt_status, business_demo, business_preflight, chain_head, chain_preview and payment_quote. None can sign or submit a payment. Network requests go only to the two published service origins; public/synthetic inputs recommended. If the free server is blocked or unavailable, report the error and stop. The official registry listing points to the local stdio package, not a remote HTTP endpoint or an automatic ChatGPT installation.
 
 ## Evaluation and tests
 
@@ -102,8 +110,6 @@ cd javascript && npm test
 
 MCP tests require the optional MCP dependency. Test suites mock signed settlement; they do not charge a wallet. Live smoke tests only make unsigned calls. See [402flow evaluation](examples/402flow-evaluation.md) for integration criteria. Send feedback to businessaf.services@gmail.com.
 
-## Registry publication preparation
+## Registry verification and maintenance
 
-The Python distribution now includes its MCP runtime dependency and executable alias `businessaf-agent-sdk` for simple stdio launch. The registry manifest is `server.json`. The prior GitHub beta remains unchanged. Registry availability must be verified before using registry install commands.
-
-Maintainer-only: configure a pending PyPI Trusted Publisher for project `businessaf-agent-sdk`, GitHub owner `businessafservices-sys`, repository `business-af-agent-utilities`, workflow `publish-pypi.yml`, environment `pypi`. Run the manual PyPI workflow only after authentication. First npm publication requires an authenticated npm account with 2FA; publish the JavaScript package using the beta dist-tag. After confirming both public version 0.1.0 releases and ownership, the manual MCP workflow can register `io.github.businessafservices-sys/businessaf-agent-sdk` via GitHub OIDC. No payment API is involved.
+The Python distribution includes its MCP runtime dependency and executable alias `businessaf-agent-sdk`; the registry manifest is `server.json`. PyPI, npm beta and the official MCP Registry were independently checked for version 0.1.0. The npm package integrity was independently verified against the tested release archive; maintainer `businessaf` and fresh-install JavaScript tests (5/5) were verified. All 11 free live SDK smoke checks passed, including the single- and two-source receipt probes, preflight, both OpenAPI descriptions, ChainPulse head and preview, and unsigned receipt/report quotes. No paid API call was made in this verification. Any future publication must use the authenticated maintainer and approved release workflow, not an automatic republish.

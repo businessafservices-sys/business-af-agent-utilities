@@ -58,6 +58,12 @@ Dec 23 2026 (Arizona time): 10/10 owner-funded Base mainnet Coinbase CDP pilot s
 
 All ten routes passed Coinbase's public validation API with accepted simulation on Dec 23 (Arizona time); validation is not curation or a paid call. Total = 0.375 USDC, including the exact 0.075 batch fee (not a rounded display value). No new test purchases made for this documentation.
 
+## Independent third-party paid evaluation — December 24, 2026
+
+**Independent paid delivery:** On Dec 24, 2026, SettledScout purchased SchemaCheck AF for 0.01 native Base USDC using an external wallet. [Public delivery record](https://settled.tools/e/14207848) · [On-chain transfer](https://basescan.org/tx/0x8a5bd80a9696f53da700e33d42116c9c75d40602cb7f3877448ac554e16675d1). Settled reported successful delivery, Grade A and a `pay` recommendation for this endpoint only. This is one third-party automated evaluation, not an ordinary commercial sale, repeat customer, or evidence about other endpoints.
+
+The public chain record shows 0.01 USDC transferred from SettledScout's external wallet to the existing merchant recipient (distinct from the owner-funded pilot wallet); the delivery record corresponds to `/v1/schema`. This evidence is separate from the ten owner-funded pilot settlements above. ReceiptVerify's [separate free public check](https://settled.tools/e/14012136) reported Grade B and `pay`, but no paid delivery receipt on that route at this checkpoint. Neither result establishes customer adoption or a service-level guarantee.
+
 ## Related API
 [ChainPulse Intelligence](https://chainpulse-intelligence.risskit20.workers.dev/) decodes mined Base transactions, observed confirmations, gas and transfer events; $0.02 single or $0.075 for 2–5. It does not guarantee finality. Use ReceiptVerify for exact finalized-native-USDC matching. ChainPulse paid beta is limited.
 

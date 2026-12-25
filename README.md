@@ -6,7 +6,9 @@
 
 **Invoice automation:** at the advertised $0.10 per 25-invoice full batch, 1,000 invoices cost $4 in API calls (40 batches). A $50 discrepancy, if detected and prevented, would cover the API charge for 12,500 invoices at that utilization; detection and recovery are not guaranteed. [Try a synthetic invoice-batch demo free](https://business-af-agent-utilities.risskit20.workers.dev/demo/batch).
 
-**Payment:** x402 with native USDC on Base mainnet. All eight Business AF routes passed owner-funded Coinbase CDP live settlement and public validation; all eight are indexed in public Bazaar. No independent customer purchases verified; curated inclusion pending. Solana is being developed but is not yet available.
+**Payment:** x402 with native USDC on Base mainnet. All eight Business AF routes passed owner-funded Coinbase CDP live settlement and public validation; all eight are indexed in public Bazaar. One independently funded SchemaCheck evaluation has been verified; no recurring customer confirmed. Curated inclusion pending. Solana is being developed but is not yet available.
+
+**Independent paid delivery:** On Dec 24, 2026, SettledScout purchased SchemaCheck AF for 0.01 native Base USDC using an external wallet. [Public delivery record](https://settled.tools/e/14207848) · [On-chain transfer](https://basescan.org/tx/0x8a5bd80a9696f53da700e33d42116c9c75d40602cb7f3877448ac554e16675d1). Settled reported successful delivery, Grade A and a `pay` recommendation for this endpoint only. This is one third-party automated evaluation, not an ordinary commercial sale, repeat customer, or evidence about other endpoints.
 
 | POST endpoint | Price (USDC) | Use |
 |---|---:|---|
@@ -75,6 +77,7 @@ Questions: businessaf.services@gmail.com. This repository contains public integr
 - [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.0/) — `python -m pip install businessaf-agent-sdk==0.1.0`
 - [JavaScript SDK on npm](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) — `npm install businessaf-agent-sdk@beta` (currently resolves to 0.1.0; pin `@0.1.0` for reproducible installs).
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active v0.1.0; local stdio, free-only tools.
+- [MCPRush directory listing](https://mcprush.com/businessafservices-sys/business-af-and-chainpulse-no-spend-mcp) — independently imported local, no-spend MCP server v0.1.0; listing is unclaimed. Directory scanner results are not a security audit or endorsement.
 
 The shared SDK covers both APIs. It does not sign transactions or automatically spend; paid submissions require an external authorized signer and an explicit cap. The MCP server exposes free tools and unsigned quotes only. Public registry availability is not an endorsement, hosted MCP service, customer adoption, or production SLA.
 

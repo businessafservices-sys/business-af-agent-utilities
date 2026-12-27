@@ -14,6 +14,12 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 tools=await session.list_tools()
                 names={t.name for t in tools.tools}
                 self.assertEqual(names,{"catalog","receipt_reference","receipt_status","business_demo","business_preflight","chain_head","chain_preview","payment_quote"})
+                for tool in tools.tools:
+                    self.assertIsNotNone(tool.annotations)
+                    self.assertIs(tool.annotations.readOnlyHint, True)
+                    self.assertIs(tool.annotations.destructiveHint, False)
+                    self.assertIs(tool.annotations.idempotentHint, True)
+                    self.assertIs(tool.annotations.openWorldHint, tool.name != "catalog")
                 response=await session.call_tool("catalog",{})
                 self.assertFalse(response.isError)
                 self.assertIn("75000",str(response.content))

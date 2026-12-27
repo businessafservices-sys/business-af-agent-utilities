@@ -1,5 +1,7 @@
 # Business AF Agent Utilities
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/businessafservices-sys-business-af-agent-utilities-uty3p9?v=a0ff63fc6dca55efe3a77a7214ddfb96)](https://m8ven.ai/mcp/businessafservices-sys-business-af-agent-utilities-uty3p9?s=readme)
+
 **Verify a USDC transfer on Base and reconcile autonomous AI payment receipts.** ReceiptVerify AF is our flagship non-custodial Base USDC reconciliation API, backed by seven additional pay-per-call validation tools. [Integration guide and settlement evidence](docs/receiptverify-integration-and-evidence.md). [Live API](https://business-af-agent-utilities.risskit20.workers.dev/) · [OpenAPI](https://business-af-agent-utilities.risskit20.workers.dev/openapi.json) · [Agent guide](https://business-af-agent-utilities.risskit20.workers.dev/llms.txt).
 
 **Building an agent or payment workflow?** [Join our free five-minute developer evaluation](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1). No wallet, signup, payment, or confidential data required for the reference exercise. We are seeking five independent evaluators and candid integration feedback.
@@ -69,6 +71,10 @@ This recipe uses the live Base service; it is not a claim that a third-party sch
 Questions: businessaf.services@gmail.com. This repository contains public integration documentation, not the proprietary server implementation.
 
 ## Developer SDKs and MCP
+
+A developer-maintained verifier reported a matching result for our free historical Base reference transfer. [Developer discussion](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1#issuecomment-8111872247). This compares implementations using overlapping RPC infrastructure, not independent cryptographic proof. [New offline transfer-versus-invoice status example](integration-kit/examples/receipt-invoice-status.mjs) separates matched transfer evidence, authoritative quote/order linkage, duplicate detection and human review. Run `node integration-kit/examples/receipt-invoice-status.mjs`; no payment or network requests. This example uses synthetic order data only and does not authenticate ledger contents or establish customer identity or fulfillment.
+
+The current repository MCP source includes explicit read-only, non-destructive, idempotency and open-world annotations for all eight tools, verified over stdio. The already-published 0.1.0 package is unchanged; these are improvements for a future release. M8ven's [trust-index snapshot](https://m8ven.ai/mcp/businessafservices-sys/business-af-agent-utilities) is a third-party code review at a past commit, not an audit or certification of the installed package.
 
 [Python, JavaScript and no-spend MCP integration kit](integration-kit/README.md) — free smoke tests, explicit payment safeguards, and ReceiptVerify reconciliation examples.
 

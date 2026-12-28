@@ -39,6 +39,8 @@ On Dec 27, 2026, AgenticRouter independently paid 0.01 native Base USDC for Sche
 
 ## Start without spending
 
+**New: [free workflow readiness and cost planner](integration-kit/README.md#workflow-readiness-and-exact-cost-planning-new-no-spend).** Node.js 20+, no dependencies, wallet or payment. Estimate exact atomic USDC batch costs and optionally check current ReceiptVerify reference/provider agreement and ChainPulse head with conservative holds and bounded retries. Source and offline tests are public; this is not a live-settlement guarantee.
+
 ```sh
 curl https://business-af-agent-utilities.risskit20.workers.dev/demo/receipt
 curl https://business-af-agent-utilities.risskit20.workers.dev/receipt/probe

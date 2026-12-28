@@ -73,6 +73,27 @@ The example holds malformed expectations, wrong network, failed or incomplete ma
 
 Verified December 23, 2026 Arizona time: 11/11 synthetic checks, plus successful free two-source reference, preflight (charge 0), unsigned 30,000 atomic USDC quote and ChainPulse preview. No funds moved.
 
+## Workflow readiness and exact cost planning (new, no spend)
+
+[Workflow readiness tool](examples/workflow-readiness.mjs) · [17-case test suite](examples/workflow-readiness.test.mjs). Run from the cloned integration kit with Node.js 20+, no installation, API key, wallet or signer:
+
+```sh
+# Offline: exact atomic-USDC cost estimate; 1.15 USDC budget
+node examples/workflow-readiness.mjs --receipts=100 --invoices=100 --transactions=10 --budget-atomic=1150000
+# Optional live readiness: two free GETs to the existing origins, never a paid route
+node examples/workflow-readiness.mjs --live --receipts=100 --invoices=100 --transactions=10 --budget-atomic=1150000
+# Run deterministic offline tests
+node --test examples/workflow-readiness.test.mjs
+```
+
+The advertised price estimate for this example is **1.15 USDC in 26 calls**, versus 6.20 USDC in 210 individual calls (5.05 USDC saved, about 81.5%). The planner chooses batching only when economical: 4–25 invoices, 4–5 ChainPulse reports (2–3 are cheaper individually), and up to five receipts. Assumes valid distinct records, no repeat calls, no additional fees or discounts. The ChainPulse 25-new-authorizations-per-UTC-day beta cap is checked for the planned workload, not reserved or guaranteed; the actual remaining allowance is unknown. A budget estimate supplies no payment authorization.
+
+Live mode concurrently checks the fixed ReceiptVerify historical public reference and ChainPulse's observed Base head. It defaults to two-source evidence; rate limits can hold the receipt check rather than silently downgrading. `--single-provider` is an explicit alternative policy, never an automatic fallback. The reference must match the expected transaction, exact native USDC amount, payer, recipient, log and finalized block evidence; in two-source mode it must report two distinct completed endpoints. The head must be structurally valid and recent relative to the local system clock. The tool reports provider rate-limiting even when other providers agree. A transient HTTP 429/502/503/504 or transport error gets at most one bounded retry; longer Retry-After values stop instead of being ignored. Unexpected HTTP 402, malformed responses, stale head, contradictory or missing evidence and policy mismatch hold. No signing, paid POST, credentials, redirects, or external origins. Do not run repeatedly in a tight loop.
+
+The JSON result is suitable for a developer's automation; exit 0 means no detected hold/budget issue, exit 2 means hold/over-budget/day-cap exceeded, exit 1 means invalid arguments or unexpected local failure. Offline mode has no readiness result and an unset budget is not authorization. Live readiness is a point-in-time free reference evaluation, not proof of uptime, a customer transfer, paid fulfillment or permission to spend. Confirm the actual 402 challenge before any separate authorized payment. This tool is GitHub source only; v0.1.0 registry packages and production APIs are unchanged.
+
+Tested December 27, 2026 Arizona time: 17 local deterministic test cases passed, including all counts 0–150 versus a dynamic-programming optimum, simultaneous GET initiation, temporary rate limits, no hidden policy downgrade, exact reference mismatch, source quorum, bounded response size and stale head. Independently refreshed the existing free production probe and head in a browser: two-source reference matched (dRPC/Tenderly; publicnode HTTP 429) and ChainPulse returned a fresh observed block. The new tool's own live transport is not yet independently exercised; its tests use injected mock responses based on observed API shape. No funds moved.
+
 ## Paid integration (explicit opt-in only)
 
 These SDKs do not create wallets, sign, manage secrets, automatically spend, or auto-retry. Use an approved external x402 v2 exact Base EIP-3009 signer. Inspect the live quote, exact serialized request body, merchant, network, price and authorization before signing. The caller supplies the base64 x402 PaymentPayload to `submit` with `authorize=True, max_atomic=30000` (Python) or `{authorize:true,maxAtomic:30000}` (JS) for a 3-cent receipt. **No paid call was made to test this SDK**. The signed path is mock-tested only; the production endpoints previously accepted separately owner-funded Coinbase pilot purchases.

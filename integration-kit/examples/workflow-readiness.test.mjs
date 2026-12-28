@@ -33,9 +33,9 @@ function fake({r=()=>reply(receipt()),c=()=>reply(head()),policy="two_source"}={
  return {run,calls,waits};
 }
 test("cost planner chooses cheaper legal batches, exact atomic amounts",()=>{
- const x=planWork({receipts:100,invoices:100,transactions:10,budgetAtomic:1150000});
- assert.equal(x.total_atomic,1150000);assert.equal(x.all_single_atomic,6200000);
- assert.equal(x.savings_atomic,5050000);assert.equal(x.budget_status,"within_estimate");
+ const x=planWork({receipts:100,invoices:100,transactions:10,budgetAtomic:698000});
+ assert.equal(x.total_atomic,698000);assert.equal(x.all_single_atomic,4150000);
+ assert.equal(x.savings_atomic,3452000);assert.equal(x.budget_status,"within_estimate");
  assert.equal(x.amount_paid_atomic,0);assert.equal(x.spend_authorized,false);
  assert.equal(x.rows.reduce((s,t)=>s+t.calls,0),26);
 });
@@ -49,17 +49,17 @@ test("all workload counts 0..150 match dynamic-programming optimum",()=>{
   return dp[n];
  }
  for(let n=0;n<=150;n++){
-  assert.equal(planWork({invoices:n}).total_atomic,optimum(n,4,25,30000,100000));
-  assert.equal(planWork({transactions:n}).total_atomic,optimum(n,2,5,20000,75000));
-  assert.equal(planWork({receipts:n}).total_atomic,Math.ceil(n/5)*30000);
+  assert.equal(planWork({invoices:n}).total_atomic,optimum(n,4,25,20000,50000));
+  assert.equal(planWork({transactions:n}).total_atomic,optimum(n,2,5,15000,49000));
+  assert.equal(planWork({receipts:n}).total_atomic,Math.ceil(n/5)*20000);
   assert.equal(planWork({receipts:n,invoices:n,transactions:n}).rows.reduce((s,r)=>s+r.covered,0),3*n);
  }
 });
 test("budget, beta cap, malformed/overflow counts",()=>{
- assert.equal(planWork({receipts:1,budgetAtomic:29999}).budget_status,"over_budget");
+ assert.equal(planWork({receipts:1,budgetAtomic:19999}).budget_status,"over_budget");
  assert.equal(planWork({receipts:1}).budget_status,"not_set");
- assert.equal(planWork({transactions:125}).chainpulse_day_cap_exceeded,false);
- assert.equal(planWork({transactions:126}).chainpulse_day_cap_exceeded,true);
+ assert.equal(planWork({transactions:500}).chainpulse_day_cap_exceeded,false);
+ assert.equal(planWork({transactions:501}).chainpulse_day_cap_exceeded,true);
  for(const n of [-1,NaN,Infinity,1.5,1000001,"5",null])assert.throws(()=>planWork({receipts:n}));
  assert.throws(()=>planWork({budgetAtomic:-1}));assert.throws(()=>planWork({budgetAtomic:1.9}));
 });

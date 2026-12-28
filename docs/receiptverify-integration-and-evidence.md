@@ -1,6 +1,6 @@
 # ReceiptVerify AF — independent settlement evidence for autonomous AI payments
 
-**Business AF Agent Utilities · Base mainnet · x402 v2 · $0.03 USDC per request (up to five transfers).** ReceiptVerify is a non-custodial, post-payment reconciliation API. It compares independently supplied ledger expectations against finalized native USDC Transfer logs on Base. It complements payment authorization, wallet controls, and facilitators; it does not control funds, authorize payments, certify delivery or identity, assess sanctions, or provide audit assurance.
+**Business AF Agent Utilities · Base mainnet · x402 v2 · $0.02 USDC per request (up to five transfers).** ReceiptVerify is a non-custodial, post-payment reconciliation API. It compares independently supplied ledger expectations against finalized native USDC Transfer logs on Base. It complements payment authorization, wallet controls, and facilitators; it does not control funds, authorize payments, certify delivery or identity, assess sanctions, or provide audit assurance.
 
 ## Free evaluation (no wallet required)
 - [Live API](https://business-af-agent-utilities.risskit20.workers.dev/)
@@ -27,7 +27,7 @@ POST /v1/receipt, Content-Type: application/json. Supply expected values from yo
 }
 ```
 
-Free input check: send the same body to POST /preflight/receipt; this validates acceptance, not settlement. A paid call requires an authorized x402 client. Inspect the actual 402 terms (exact scheme, Base eip155:8453, native USDC contract, designated recipient, 30000 atomic units for the check) and enforce a maximum 0.03 USDC budget. Do not submit a payment signature in a free test. On ambiguous settlement never create another authorization until the first is reconciled. Treat a completed negative result as a paid check.
+Free input check: send the same body to POST /preflight/receipt; this validates acceptance, not settlement. A paid call requires an authorized x402 client. Inspect the actual 402 terms (exact scheme, Base eip155:8453, native USDC contract, designated recipient, 20000 atomic units for the check) and enforce a maximum 0.02 USDC budget. Do not submit a payment signature in a free test. On ambiguous settlement never create another authorization until the first is reconciled. Treat a completed negative result as a paid check.
 
 ## Production reconciliation pattern
 1. Store expected payer, recipient, amount, transaction hash, and internal order ID in an append-only ledger. Keep authorization, merchant delivery, finality and reconciliation as distinct states.
@@ -38,7 +38,7 @@ Free input check: send the same body to POST /preflight/receipt; this validates 
 6. Record evidence source(s), block height/hash, policy and optional unsigned evidence digest. A digest is not a signature or proof of authenticity.
 
 ## Cost model
-At the current advertised price, 100 checks in complete groups of five cost $0.60 USDC (0.006 per transfer), versus $3 for individual requests. Actual x402 quote governs. No bulk contract or uptime guarantee is implied.
+At the current advertised price, 100 checks in complete groups of five cost $0.40 USDC (0.004 per transfer), versus $2 for individual requests. Actual x402 quote governs. No bulk contract or uptime guarantee is implied.
 
 ## Reproducible settlement evidence
 Dec 23 2026 (Arizona time): 10/10 owner-funded Base mainnet Coinbase CDP pilot settlements independently matched native USDC Transfer amount, payer and receiving wallet; Coinbase dashboard reported ten settlements. All ten entries indexed in public Bazaar and returned in non-curated MCP discovery. This does not establish sales, other customers, curated approval, AWS deployment, or repeat traffic. At initial audit two transactions were under the RPC-reported finalized head and eight were mined but not yet independently verified finalized.
@@ -65,6 +65,6 @@ All ten routes passed Coinbase's public validation API with accepted simulation 
 The public chain record shows 0.01 USDC transferred from SettledScout's external wallet to the existing merchant recipient (distinct from the owner-funded pilot wallet); the delivery record corresponds to `/v1/schema`. This evidence is separate from the ten owner-funded pilot settlements above. ReceiptVerify's [separate free public check](https://settled.tools/e/14012136) reported Grade B and `pay`, but no paid delivery receipt on that route at this checkpoint. Neither result establishes customer adoption or a service-level guarantee.
 
 ## Related API
-[ChainPulse Intelligence](https://chainpulse-intelligence.risskit20.workers.dev/) decodes mined Base transactions, observed confirmations, gas and transfer events; $0.02 single or $0.075 for 2–5. It does not guarantee finality. Use ReceiptVerify for exact finalized-native-USDC matching. ChainPulse paid beta is limited.
+[ChainPulse Intelligence](https://chainpulse-intelligence.risskit20.workers.dev/) decodes mined Base transactions, observed confirmations, gas and transfer events; $0.015 single or $0.049 for 2–5. It does not guarantee finality. Use ReceiptVerify for exact finalized-native-USDC matching. ChainPulse paid beta is limited.
 
 Contact: businessaf.services@gmail.com. We welcome a free-probe interoperability evaluation and feedback on exception reconciliation. No integration commitment is implied.

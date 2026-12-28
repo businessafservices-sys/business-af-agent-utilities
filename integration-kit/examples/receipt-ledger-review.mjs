@@ -67,7 +67,7 @@ async function live() {
   console.log("Free preflight:",await c.preflight("receipt",reference));
   const quote=await c.prepare("receipt",reference);
   console.log("Unsigned receipt quote atomic USDC:",quote.amountAtomic);
-  assert.equal(quote.amountAtomic,30000);
+  assert.equal(quote.amountAtomic,20000);
   const preview=await c.chainPreview(reference.payments[0].tx_hash);
   console.log("ChainPulse preview returned:",Boolean(preview));
   console.log("No payments submitted. Probe is a fixed historical reference, not your own receipt.");

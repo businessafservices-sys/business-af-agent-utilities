@@ -39,26 +39,27 @@ export function planWork({receipts=0,invoices=0,transactions=0,budgetAtomic=null
   if (budgetAtomic !== null) numeric(budgetAtomic,"budget",Number.MAX_SAFE_INTEGER);
   const r = Math.ceil(receipts/5);
   const iFull = Math.floor(invoices/25), iRem = invoices % 25;
-  const iBatch = iFull + (iRem>=4 ? 1 : 0), iSingle = iRem<4 ? iRem : 0;
+  const iUseRemainderBatch = iRem>=4 || (iFull>0 && iRem===3); // redistribute one invoice to meet the four-invoice minimum
+  const iBatch = iFull + (iUseRemainderBatch ? 1 : 0), iSingle = iUseRemainderBatch ? 0 : iRem;
   const cFull = Math.floor(transactions/5), cRem = transactions%5;
   const cBatch = cFull + (cRem>=4 ? 1 : 0), cSingle = cRem<4 ? cRem : 0;
   const rows = [
-    {route:"/v1/receipt",service:"Business AF",calls:r,covered:receipts,unit_atomic:30000},
-    {route:"/v1/batch",service:"Business AF",calls:iBatch,covered:invoices-iSingle,unit_atomic:100000},
-    {route:"/v1/invoice",service:"Business AF",calls:iSingle,covered:iSingle,unit_atomic:30000},
-    {route:"/v1/batch",service:"ChainPulse",calls:cBatch,covered:transactions-cSingle,unit_atomic:75000},
-    {route:"/v1/report",service:"ChainPulse",calls:cSingle,covered:cSingle,unit_atomic:20000}
+    {route:"/v1/receipt",service:"Business AF",calls:r,covered:receipts,unit_atomic:20000},
+    {route:"/v1/batch",service:"Business AF",calls:iBatch,covered:invoices-iSingle,unit_atomic:50000},
+    {route:"/v1/invoice",service:"Business AF",calls:iSingle,covered:iSingle,unit_atomic:20000},
+    {route:"/v1/batch",service:"ChainPulse",calls:cBatch,covered:transactions-cSingle,unit_atomic:49000},
+    {route:"/v1/report",service:"ChainPulse",calls:cSingle,covered:cSingle,unit_atomic:15000}
   ].map(x=>({...x,cost_atomic:x.calls*x.unit_atomic}));
   const total = rows.reduce((s,x)=>s+x.cost_atomic,0);
-  const allSingles = receipts*30000+invoices*30000+transactions*20000;
+  const allSingles = receipts*20000+invoices*20000+transactions*15000;
   return {rows, total_atomic:total, total_usdc:usd(total),
     all_single_atomic:allSingles, savings_atomic:allSingles-total,
     savings_usdc:usd(allSingles-total), budget_atomic:budgetAtomic,
     budget_status:budgetAtomic===null?"not_set":total<=budgetAtomic?"within_estimate":"over_budget",
     chainpulse_calls:cBatch+cSingle,
-    chainpulse_day_cap_exceeded:cBatch+cSingle>25,
+    chainpulse_day_cap_exceeded:cBatch+cSingle>100,
     // Current published beta cap; actual availability unknown, may already be consumed.
-    note:"Advertised price estimate only; assume distinct valid records, no retries or fees. ChainPulse 25 new authorizations/UTC day; check availability. Confirm actual 402 terms and authorize separately.",
+    note:"Advertised price estimate only; assume distinct valid records, no retries or fees. ChainPulse 100 new authorizations/UTC day, 700/UTC month; check availability. Confirm actual 402 terms and authorize separately.",
     spend_authorized:false, amount_paid_atomic:0};
 }
 

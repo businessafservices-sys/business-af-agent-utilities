@@ -7,7 +7,7 @@ import {pathToFileURL} from "node:url";
 
 export const NETWORK="eip155:8453";
 export const ASSET="0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
-const PRICE=30000, MAX_ROWS=1000, MAX_HISTORY=100000, MAX_FILE=20_000_000;
+const PRICE=20000, MAX_ROWS=1000, MAX_HISTORY=100000, MAX_FILE=20_000_000;
 const HASH=/^0x[0-9a-fA-F]{64}$/, ADDR=/^0x[0-9a-fA-F]{40}$/;
 const ID=/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$/;
 const UINT=/^(0|[1-9][0-9]{0,77})$/;
@@ -156,7 +156,7 @@ export function syntheticDemo() {
     payer:"0x"+"1".repeat(40),recipient:"0x"+"2".repeat(40),amount_base_units:"1000000",log_index:0,...extra});
   const ledger={network:NETWORK,asset:ASSET,rows:[...Array.from({length:6},(_,i)=>row(i+1)),
     row(7),row(8,{tx_hash:row(7).tx_hash}),row(9)],reviewed_keys:[identity(row(9))],reviewed_order_ids:[]};
-  const plan=planReconciliation(ledger,60000);
+  const plan=planReconciliation(ledger,40000);
   const responses=plan.batches.map(batch=>({batch_id:batch.batch_id,report:{
     network:NETWORK,asset:ASSET,evidence_policy:"two_source",passed:true,issues:[],finalized_height:"100",
     finalized_block_hash:"0x"+"c".repeat(64),evidence_sources:["https://rpc-a.invalid/","https://rpc-b.invalid/"],
@@ -165,7 +165,7 @@ export function syntheticDemo() {
   }}));
   // A separate batch with a one-atomic-unit mismatch must hold.
   responses[1].report.payments[0].amount_base_units="1000001";
-  return {synthetic:true,ledger,plan,responses,review:reviewReconciliation(ledger,60000,responses)};
+  return {synthetic:true,ledger,plan,responses,review:reviewReconciliation(ledger,40000,responses)};
 }
 function readJSON(path) {
   if(statSync(path).size>MAX_FILE)throw Error("Input file too large");

@@ -53,6 +53,8 @@ Use the free `/agent/match`, `/preflight/{id}`, and `/plan/invoices` helpers to 
 
 ## Integration recipe: recurring x402 payment reconciliation
 
+**[Recurring merchant reconciliation starter](integration-kit/examples/merchant-reconciliation.md)** — plan a queue of expected transfers, batch up to five per call, cap estimated fees, reject duplicates, and hold incomplete/mismatched evidence for human review. Try the no-spend synthetic demo and 21-case test suite. At full batch utilization, 100 receipts cost an estimated 0.60 USDC in 20 calls. Source-only; no automatic payments or posting.
+
 For a platform that already receives payment receipts, use this as a separate check before marking a payment reconciled. Keep a local ledger of expected payer, recipient, token and amount; do not infer the expected values from the transaction being checked.
 
 1. **Free smoke test:** GET `/receipt/probe` uses a fixed historical public transfer and tests real RPC connectivity. GET `/demo/receipt` is only a synthetic example. GET `/receipt/two-source-probe` demonstrates the optional two-source evidence policy.

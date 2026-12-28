@@ -10,6 +10,9 @@ Python and Node.js clients for ten x402 APIs plus a no-spend local MCP server. B
 
 The shared SDK covers both APIs. It does not sign transactions or automatically spend; paid submissions require an external authorized signer and an explicit cap. The MCP server exposes free tools and unsigned quotes only. Public registry availability is not an endorsement, hosted MCP service, customer adoption, or production SLA.
 
+
+**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. Existing npm/PyPI/MCP v0.1.0 packages pin earlier prices and will fail closed on changed routes; use the updated GitHub source for current quotes, not the old release. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
+
 ## Install from GitHub
 
 ```sh
@@ -78,15 +81,15 @@ Verified December 23, 2026 Arizona time: 11/11 synthetic checks, plus successful
 [Workflow readiness tool](examples/workflow-readiness.mjs) · [17-case test suite](examples/workflow-readiness.test.mjs). Run from the cloned integration kit with Node.js 20+, no installation, API key, wallet or signer:
 
 ```sh
-# Offline: exact atomic-USDC cost estimate; 1.15 USDC budget
-node examples/workflow-readiness.mjs --receipts=100 --invoices=100 --transactions=10 --budget-atomic=1150000
+# Offline: exact atomic-USDC cost estimate; 0.698 USDC budget
+node examples/workflow-readiness.mjs --receipts=100 --invoices=100 --transactions=10 --budget-atomic=698000
 # Optional live readiness: two free GETs to the existing origins, never a paid route
-node examples/workflow-readiness.mjs --live --receipts=100 --invoices=100 --transactions=10 --budget-atomic=1150000
+node examples/workflow-readiness.mjs --live --receipts=100 --invoices=100 --transactions=10 --budget-atomic=698000
 # Run deterministic offline tests
 node --test examples/workflow-readiness.test.mjs
 ```
 
-The advertised price estimate for this example is **1.15 USDC in 26 calls**, versus 6.20 USDC in 210 individual calls (5.05 USDC saved, about 81.5%). The planner chooses batching only when economical: 4–25 invoices, 4–5 ChainPulse reports (2–3 are cheaper individually), and up to five receipts. Assumes valid distinct records, no repeat calls, no additional fees or discounts. The ChainPulse 25-new-authorizations-per-UTC-day beta cap is checked for the planned workload, not reserved or guaranteed; the actual remaining allowance is unknown. A budget estimate supplies no payment authorization.
+The advertised price estimate for this example is **0.698 USDC in 26 calls**, versus 4.15 USDC in 210 individual calls (3.452 USDC saved, about 83.2%). The planner chooses batching only when economical: 4–25 invoices (redistribute remainder when economical), 4–5 ChainPulse reports (2–3 are cheaper individually), and up to five receipts. Assumes valid distinct records, no repeat calls, no additional fees or discounts. The ChainPulse 100-new-authorizations-per-UTC-day beta cap (also 700 per UTC month) is checked for the planned workload, not reserved or guaranteed; the actual remaining allowance is unknown. A budget estimate supplies no payment authorization.
 
 Live mode concurrently checks the fixed ReceiptVerify historical public reference and ChainPulse's observed Base head. It defaults to two-source evidence; rate limits can hold the receipt check rather than silently downgrading. `--single-provider` is an explicit alternative policy, never an automatic fallback. The reference must match the expected transaction, exact native USDC amount, payer, recipient, log and finalized block evidence; in two-source mode it must report two distinct completed endpoints. The head must be structurally valid and recent relative to the local system clock. The tool reports provider rate-limiting even when other providers agree. A transient HTTP 429/502/503/504 or transport error gets at most one bounded retry; longer Retry-After values stop instead of being ignored. Unexpected HTTP 402, malformed responses, stale head, contradictory or missing evidence and policy mismatch hold. No signing, paid POST, credentials, redirects, or external origins. Do not run repeatedly in a tight loop.
 
@@ -103,7 +106,7 @@ node examples/merchant-reconciliation.mjs demo
 node --test examples/merchant-reconciliation.test.mjs
 ```
 
-Use your own independent ledger expectations and durable duplicate history to plan batches of up to five receipts, estimate exact fees and cap the proposed workload. Review results against the original manifest, requiring two-source finalized evidence and exact amount/log matching. Holds are explicit; candidates require human/authorized application review. At full utilization, 100 receipts cost an estimated 0.60 USDC in 20 calls versus 3.00 USDC individually, excluding repeated requests or other fees. No network, signer, payment, file writes or automatic ledger posting. Synthetic demo and tests are offline. GitHub source only; production and registry packages unchanged.
+Use your own independent ledger expectations and durable duplicate history to plan batches of up to five receipts, estimate exact fees and cap the proposed workload. Review results against the original manifest, requiring two-source finalized evidence and exact amount/log matching. Holds are explicit; candidates require human/authorized application review. At full utilization, 100 receipts cost an estimated 0.40 USDC in 20 calls versus 2.00 USDC individually, excluding repeated requests or other fees. No network, signer, payment, file writes or automatic ledger posting. Synthetic demo and tests are offline. GitHub source only; production and registry packages unchanged.
 
 ## Evidence replay and retry-cap evaluation (no spend)
 
@@ -115,6 +118,8 @@ node --test examples/receipt-evidence-replay.test.mjs
 ```
 
 The local module evaluates multiple caller-authenticated, single-transfer reports against one independently recorded Base native USDC expectation. It preserves matching stronger evidence when a weaker retry arrives later, emits at most one human-review candidate per transfer, and treats an exact amount mismatch or conflicting block anchor as a sticky hold. The eight S/T three-response permutations (S = single-provider; T = matching two-source) and a one-atomic-unit mismatch in each position are tested. An older unlabeled single-provider report is classified as `legacy_unspecified`; only a matching explicit `two_source` report with two distinct completed RPC hosts and matching finalized anchors can qualify. Incomplete, pending, or contradictory evidence holds; a transient unavailable retry does not erase a previous good observation, but the output is historical evidence only, not a claim of present finality. No invoice link, automatic posting, or authentication of evidence.
+
+**Historical-price fixtures:** the replay and restart prototypes below intentionally retain the prior 30,000-atomic test amount and are not current quote planners; do not use them as production authorization logic or migrate an existing journal without reconciling its old reserved fees.
 
 The separate `retryGate` reviews an independently verified, complete authorization history for **one logical paid request**. It counts every attempt toward an explicit cap, reserves the full expected 30,000 atomic USDC on an uncertain or outstanding authorization, holds a settled request rather than generating another payment, and never treats a timeout as proof of non-charge. Only a separately verified terminal non-charge leaves room to consider a new manually authorized attempt, subject to both count and budget limits. Caller must atomically reserve attempts in durable storage and enforce aggregate budgets across requests; this helper does not do so, enforce a network spend cap, sign, or submit anything. Actual 402 terms and any external fees require separate verification/authorization.
 
@@ -136,24 +141,24 @@ Tested Dec 28, 2026: 9/9 tests passed, including two separate processes forcibly
 
 ## Paid integration (explicit opt-in only)
 
-These SDKs do not create wallets, sign, manage secrets, automatically spend, or auto-retry. Use an approved external x402 v2 exact Base EIP-3009 signer. Inspect the live quote, exact serialized request body, merchant, network, price and authorization before signing. The caller supplies the base64 x402 PaymentPayload to `submit` with `authorize=True, max_atomic=30000` (Python) or `{authorize:true,maxAtomic:30000}` (JS) for a 3-cent receipt. **No paid call was made to test this SDK**. The signed path is mock-tested only; the production endpoints previously accepted separately owner-funded Coinbase pilot purchases.
+These SDKs do not create wallets, sign, manage secrets, automatically spend, or auto-retry. Use an approved external x402 v2 exact Base EIP-3009 signer. Inspect the live quote, exact serialized request body, merchant, network, price and authorization before signing. The caller supplies the base64 x402 PaymentPayload to `submit` with `authorize=True, max_atomic=20000` (Python) or `{authorize:true,maxAtomic:20000}` (JS) for a 2-cent receipt. **No paid call was made to test this SDK**. The signed path is mock-tested only; the production endpoints previously accepted separately owner-funded Coinbase pilot purchases.
 
 A quote is bound to its original client and request bytes; one submission attempt per quote, and the same payer/authorization nonce cannot be reused within that client. Client rejects changed resource, asset, payee, scheme, network, price, authorization recipient/value, and missing/insufficient cap. Signatures are validated by the payment infrastructure, not by this client. The cap is per call, not per session. Use a durable application-wide authorization/nonce ledger and cumulative spending cap across processes. If a submission times out, returns uncertain settlement or lacks an explicit success receipt, **never sign a replacement**; reconcile the original nonce, receipt and chain transfer, and contact businessaf.services@gmail.com as needed. Do not log signed payloads, keys or customer confidential data. Use a trusted external signer and do not authorize payment before approval. No retry is automatic.
 
 | Route key | POST | USDC |
 |---|---|---:|
-| receipt | Business AF /v1/receipt | 0.03 |
-| invoice | Business AF /v1/invoice | 0.03 |
-| invoice_batch | Business AF /v1/batch | 0.10 |
+| receipt | Business AF /v1/receipt | 0.02 |
+| invoice | Business AF /v1/invoice | 0.02 |
+| invoice_batch | Business AF /v1/batch | 0.05 |
 | clean | Business AF /v1/clean | 0.02 |
 | schema | Business AF /v1/schema | 0.01 |
 | file | Business AF /v1/file | 0.05 |
 | math | Business AF /v1/math | 0.02 |
 | data | Business AF /v1/data | 0.02 |
-| chain_report | ChainPulse /v1/report | 0.02 |
-| chain_batch | ChainPulse /v1/batch | 0.075 |
+| chain_report | ChainPulse /v1/report | 0.015 |
+| chain_batch | ChainPulse /v1/batch | 0.049 |
 
-Native USDC on Base mainnet only, 1 USDC = 1,000,000 atomic units. Prices pinned fail-closed; if changed, review SDK updates before use. ChainPulse is a limited beta (25 new authorizations/day).
+Native USDC on Base mainnet only, 1 USDC = 1,000,000 atomic units. Prices pinned fail-closed; if changed, review SDK updates before use. ChainPulse is a limited beta (100 new authorizations/day; 700/month).
 
 ## ReceiptVerify reconciliation workflow
 

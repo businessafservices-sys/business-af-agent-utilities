@@ -8,24 +8,27 @@
 
 **Building an agent or payment workflow?** [Join our free five-minute developer evaluation](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1). No wallet, signup, payment, or confidential data required for the reference exercise. We are seeking five independent evaluators and candid integration feedback.
 
-**Invoice automation:** at the advertised $0.10 per 25-invoice full batch, 1,000 invoices cost $4 in API calls (40 batches). A $50 discrepancy, if detected and prevented, would cover the API charge for 12,500 invoices at that utilization; detection and recovery are not guaranteed. [Try a synthetic invoice-batch demo free](https://business-af-agent-utilities.risskit20.workers.dev/demo/batch).
+**Invoice automation:** at the advertised $0.05 per 25-invoice full batch, 1,000 invoices cost $2 in API calls (40 batches). A $50 discrepancy, if detected and prevented, would cover the API charge for 25,000 invoices at that utilization; detection and recovery are not guaranteed. [Try a synthetic invoice-batch demo free](https://business-af-agent-utilities.risskit20.workers.dev/demo/batch).
 
 **Payment:** x402 with native USDC on Base mainnet. All eight Business AF routes passed owner-funded Coinbase CDP live settlement and public validation; all eight are indexed in public Bazaar. Two independently funded SchemaCheck evaluations have been verified; no recurring commercial customer confirmed. Curated inclusion pending. Solana is being developed but is not yet available.
 
 **Independent paid delivery:** On Dec 24, 2026, SettledScout purchased SchemaCheck AF for 0.01 native Base USDC using an external wallet. [Public delivery record](https://settled.tools/e/14207848) · [On-chain transfer](https://basescan.org/tx/0x8a5bd80a9696f53da700e33d42116c9c75d40602cb7f3877448ac554e16675d1). Settled reported successful delivery, Grade A and a `pay` recommendation for this endpoint only. This is a third-party automated evaluation, not an ordinary commercial sale, a repeat commercial customer, or evidence about other endpoints.
 
-On Dec 27, 2026, AgenticRouter independently paid 0.01 native Base USDC for SchemaCheck AF and marked the answer VALID. [Public router check](https://agenticrouter.io/apis/check-generated-json-against-a-bounded-schema-subset-types-be8d70c9e61e1910b6fbec8f0b3405541fa94b6a36b2095114008c504f3324c9) · [On-chain payment](https://basescan.org/tx/0x1d72a70dd8ee939fd16481451328a526f41cd8ab00c7b3e863411dd30a820ac8). The same router also bought a ChainPulse report separately. AgenticRouter's valid-check badge runs through Jan 10, 2027, subject to its live rules. [Seller catalog](https://agenticrouter.io/sellers/business-af-agent-utilities.risskit20.workers.dev) shows 8 listed and 7 available to buy; the $0.10 batch route exceeds its standard $0.05 cap. The check assesses response validity, not correctness of all content. No repeat commercial adoption or partnership is implied.
+On Dec 27, 2026, AgenticRouter independently paid 0.01 native Base USDC for SchemaCheck AF and marked the answer VALID. [Public router check](https://agenticrouter.io/apis/check-generated-json-against-a-bounded-schema-subset-types-be8d70c9e61e1910b6fbec8f0b3405541fa94b6a36b2095114008c504f3324c9) · [On-chain payment](https://basescan.org/tx/0x1d72a70dd8ee939fd16481451328a526f41cd8ab00c7b3e863411dd30a820ac8). The same router also bought a ChainPulse report separately. AgenticRouter's valid-check badge runs through Jan 10, 2027, subject to its live rules. [Seller catalog](https://agenticrouter.io/sellers/business-af-agent-utilities.risskit20.workers.dev) showed 8 listed and 7 available to buy on Dec 27 at the old prices. On Dec 28 the invoice batch was repriced to $0.05; marketplace refresh and routing eligibility remain to be confirmed. The check assesses response validity, not correctness of all content. No repeat commercial adoption or partnership is implied.
 
 | POST endpoint | Price (USDC) | Use |
 |---|---:|---|
-| `/v1/receipt` | 0.03 | Match up to 5 finalized Base native USDC receipts |
-| `/v1/invoice` | 0.03 | Reconcile invoice totals |
-| `/v1/batch` | 0.10 | Check 4–25 invoices and duplicate references |
+| `/v1/receipt` | 0.02 | Match up to 5 finalized Base native USDC receipts |
+| `/v1/invoice` | 0.02 | Reconcile invoice totals |
+| `/v1/batch` | 0.05 | Check 4–25 invoices and duplicate references |
 | `/v1/clean` | 0.02 | Trim and deduplicate records |
 | `/v1/schema` | 0.01 | Validate JSON against supported schema constraints |
 | `/v1/file` | 0.05 | Inspect small file structure, not malware |
 | `/v1/math` | 0.02 | Exact decimal arithmetic |
 | `/v1/data` | 0.02 | Validate fields and duplicate IDs |
+
+
+**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. Existing npm/PyPI/MCP v0.1.0 packages pin earlier prices and will fail closed on changed routes; use the updated GitHub source for current quotes, not the old release. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
 
 ## Choose the right financial verification or validation API
 
@@ -53,22 +56,22 @@ Use the free `/agent/match`, `/preflight/{id}`, and `/plan/invoices` helpers to 
 
 ## Integration recipe: recurring x402 payment reconciliation
 
-**[Recurring merchant reconciliation starter](integration-kit/examples/merchant-reconciliation.md)** — plan a queue of expected transfers, batch up to five per call, cap estimated fees, reject duplicates, and hold incomplete/mismatched evidence for human review. Try the no-spend synthetic demo and 21-case test suite. At full batch utilization, 100 receipts cost an estimated 0.60 USDC in 20 calls. Source-only; no automatic payments or posting.
+**[Recurring merchant reconciliation starter](integration-kit/examples/merchant-reconciliation.md)** — plan a queue of expected transfers, batch up to five per call, cap estimated fees, reject duplicates, and hold incomplete/mismatched evidence for human review. Try the no-spend synthetic demo and 21-case test suite. At full batch utilization, 100 receipts cost an estimated 0.40 USDC in 20 calls. Source-only; no automatic payments or posting.
 
 For a platform that already receives payment receipts, use this as a separate check before marking a payment reconciled. Keep a local ledger of expected payer, recipient, token and amount; do not infer the expected values from the transaction being checked.
 
 1. **Free smoke test:** GET `/receipt/probe` uses a fixed historical public transfer and tests real RPC connectivity. GET `/demo/receipt` is only a synthetic example. GET `/receipt/two-source-probe` demonstrates the optional two-source evidence policy.
 2. **Prepare the job:** group up to 5 Base native USDC transfers per request, with exact integer amounts in millionths of USDC. POST the same body to `/preflight/receipt` for free input validation. Preflight alone does not check the chain.
-3. **Budget:** at the current advertised $0.03 per request, 100 transfers in full groups of five are $0.60, versus $3.00 in single-transfer requests. Set a daily ceiling in your own scheduler and confirm actual 402 terms before signing. A completed negative result is still a paid check.
+3. **Budget:** at the current advertised $0.02 per request, 100 transfers in full groups of five are $0.40, versus $2.00 in single-transfer requests. Set a daily ceiling in your own scheduler and confirm actual 402 terms before signing. A completed negative result is still a paid check.
 4. **Run:** an authorized x402 buyer can use the CLI below (Bash; Node/npm and a funded AgentCash wallet required). This is an optional paid call, not an automatic test. The public historical example intentionally uses no customer data.
 
 ```bash
 # Free: inspect the supported input contract
 npx agentcash@latest check https://business-af-agent-utilities.risskit20.workers.dev/v1/receipt
-# Optional: only if you approve a $0.03 USDC payment
+# Optional: only if you approve a $0.02 USDC payment
 npx agentcash@latest fetch https://business-af-agent-utilities.risskit20.workers.dev/v1/receipt \\
   -m POST -b '{"payments":[{"tx_hash":"0x791d72adcb55d50d77970f28a6d60a488e85a82323582fcf4ad97015ed13153f","payer":"0x1601843c5e9bc251a3272907010afa41fa18347e","recipient":"0x8f10b468b06c6fd214b65f87778827f7d113f996","amount_base_units":"1001297861"}]}' \\
-  --payment-protocol x402 --payment-network base --max-amount 0.03
+  --payment-protocol x402 --payment-network base --max-amount 0.02
 ```
 
 5. **Record and reconcile:** check each returned payment's `passed`, `decision` and `dedup_key`; persist the unique chain/transaction/log identifier, expected record and verification output. Reject mismatches, hold unavailable or uncertain results for review, and prevent duplicate posting across runs using a database unique constraint. Reconcile the fee for this API call separately from the transaction being checked. Do not blindly retry a paid request after an uncertain settlement or sign a replacement authorization.

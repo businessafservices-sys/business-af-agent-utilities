@@ -23,7 +23,7 @@ export function transferKey(network, txHash, logIndex) {
 export function review({network, txHash, logIndex, verdict, boundBy}, seen = new Set()) {
   let key = null;
   try { key = transferKey(network, txHash, logIndex); } catch { /* retain hold */ }
-  const known = ["settled", "rejected", "pending", "unavailable"];
+  const known = ["settled", "rejected", "pending", "contradictory", "unavailable"];
   const observation = known.includes(verdict) ? verdict : "unavailable";
   return {
     observation, boundBy: typeof boundBy === "string" ? boundBy : null,
@@ -57,8 +57,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   assert.equal(review({...base, verdict:"rejected", boundBy:undefined}).observation, "rejected");
   assert.equal(review({...base, verdict:"pending"}).observation, "pending");
   assert.equal(review({...base, verdict:"unavailable"}).observation, "unavailable");
+  const disagreement = review({...base, verdict:"contradictory", boundBy:undefined});
+  const unavailable = review({...base, verdict:"unavailable", boundBy:undefined});
+  assert.equal(disagreement.observation, "contradictory");
+  assert.notEqual(disagreement.observation, unavailable.observation);
+  assert.equal(disagreement.action, "hold");
+  assert.equal(disagreement.autoPost, false);
+  assert.equal(disagreement.invoice, "not_linked");
+  assert.equal(disagreement.boundBy, null);
+  assert.equal(unavailable.action, "hold");
+  assert.equal(unavailable.autoPost, false);
   assert.equal(review({...base, verdict:"unexpected"}).observation, "unavailable");
   assert.equal(review({...base, logIndex:"invalid"}).dedupKey, null);
   assert.equal(review(base).autoPost, false);
-  console.log("33 offline assertions passed: normalization, duplicate separation and fail-closed review. No network or payment.");
+  console.log("41 offline assertions passed: normalization, duplicate separation, provider disagreement and fail-closed review. No network or payment.");
 }

@@ -5,11 +5,11 @@ const PAYEE = "0x887162005b9f141d3c885bd86fdecd31a90e00ec";
 const HASH = /^0x[0-9a-fA-F]{64}$/;
 const LIMIT = 2_000_000;
 export const routes = Object.freeze(Object.fromEntries(Object.entries({
-  receipt: [BA,"receipt",30000], invoice:[BA,"invoice",30000],
-  invoice_batch:[BA,"batch",100000], clean:[BA,"clean",20000],
+  receipt: [BA,"receipt",20000], invoice:[BA,"invoice",20000],
+  invoice_batch:[BA,"batch",50000], clean:[BA,"clean",20000],
   schema:[BA,"schema",10000], file:[BA,"file",50000],
   math:[BA,"math",20000], data:[BA,"data",20000],
-  chain_report:[CP,"report",20000], chain_batch:[CP,"batch",75000]
+  chain_report:[CP,"report",15000], chain_batch:[CP,"batch",49000]
 }).map(([k,v])=>[k,Object.freeze(v)])));
 export class PaymentUncertain extends Error {}
 function routeInfo(route) {

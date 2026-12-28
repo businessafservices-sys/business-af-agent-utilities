@@ -105,6 +105,21 @@ node --test examples/merchant-reconciliation.test.mjs
 
 Use your own independent ledger expectations and durable duplicate history to plan batches of up to five receipts, estimate exact fees and cap the proposed workload. Review results against the original manifest, requiring two-source finalized evidence and exact amount/log matching. Holds are explicit; candidates require human/authorized application review. At full utilization, 100 receipts cost an estimated 0.60 USDC in 20 calls versus 3.00 USDC individually, excluding repeated requests or other fees. No network, signer, payment, file writes or automatic ledger posting. Synthetic demo and tests are offline. GitHub source only; production and registry packages unchanged.
 
+## Evidence replay and retry-cap evaluation (no spend)
+
+[Source](examples/receipt-evidence-replay.mjs) · [49 deterministic offline tests](examples/receipt-evidence-replay.test.mjs). Developed in response to [independent developer feedback](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1#issuecomment-8151359680).
+
+```sh
+node examples/receipt-evidence-replay.mjs
+node --test examples/receipt-evidence-replay.test.mjs
+```
+
+The local module evaluates multiple caller-authenticated, single-transfer reports against one independently recorded Base native USDC expectation. It preserves matching stronger evidence when a weaker retry arrives later, emits at most one human-review candidate per transfer, and treats an exact amount mismatch or conflicting block anchor as a sticky hold. The eight S/T three-response permutations (S = single-provider; T = matching two-source) and a one-atomic-unit mismatch in each position are tested. An older unlabeled single-provider report is classified as `legacy_unspecified`; only a matching explicit `two_source` report with two distinct completed RPC hosts and matching finalized anchors can qualify. Incomplete, pending, or contradictory evidence holds; a transient unavailable retry does not erase a previous good observation, but the output is historical evidence only, not a claim of present finality. No invoice link, automatic posting, or authentication of evidence.
+
+The separate `retryGate` reviews an independently verified, complete authorization history for **one logical paid request**. It counts every attempt toward an explicit cap, reserves the full expected 30,000 atomic USDC on an uncertain or outstanding authorization, holds a settled request rather than generating another payment, and never treats a timeout as proof of non-charge. Only a separately verified terminal non-charge leaves room to consider a new manually authorized attempt, subject to both count and budget limits. Caller must atomically reserve attempts in durable storage and enforce aggregate budgets across requests; this helper does not do so, enforce a network spend cap, sign, or submit anything. Actual 402 terms and any external fees require separate verification/authorization.
+
+Tested Dec 28, 2026: 49/49 local tests passed, including all eight sequence cases and 24 inserted mismatches; original 21-case merchant planner suite also passed. Synthetic fixture only, not a live paid API test. The API and the published SDK versions remain unchanged; explicit policy on legacy single-provider responses is a separate server-side compatibility consideration.
+
 ## Paid integration (explicit opt-in only)
 
 These SDKs do not create wallets, sign, manage secrets, automatically spend, or auto-retry. Use an approved external x402 v2 exact Base EIP-3009 signer. Inspect the live quote, exact serialized request body, merchant, network, price and authorization before signing. The caller supplies the base64 x402 PaymentPayload to `submit` with `authorize=True, max_atomic=30000` (Python) or `{authorize:true,maxAtomic:30000}` (JS) for a 3-cent receipt. **No paid call was made to test this SDK**. The signed path is mock-tested only; the production endpoints previously accepted separately owner-funded Coinbase pilot purchases.

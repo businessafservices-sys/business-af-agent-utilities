@@ -24,7 +24,7 @@ Supply a JSON object with:
 
 Keep the expected payer, recipient, amount and order linkage from a source independent of the receipt under review. Do not populate the expected values from the same report you are trying to verify. Do not send confidential data in the pilot.
 
-The plan sorts eligible records deterministically, holds duplicate or malformed inputs, and batches at most five transfers per request. At the advertised 0.03 USDC per call, 100 valid distinct receipts require 20 calls (0.60 USDC), versus 100 separate calls (3.00 USDC), excluding extra fees or repeated requests. A budget of 600000 atomic USDC estimates 0.60 USDC; it does **not** authorize payment. Local order IDs stay outside the API payload. The manifest's SHA-256 batch ID binds the request and local mapping, but does not authenticate a response.
+The plan sorts eligible records deterministically, holds duplicate or malformed inputs, and batches at most five transfers per request. At the advertised 0.02 USDC per call, 100 valid distinct receipts require 20 calls (0.40 USDC), versus 100 separate calls (2.00 USDC), excluding extra fees or repeated requests. A budget of 400000 atomic USDC estimates 0.60 USDC; it does **not** authorize payment. Local order IDs stay outside the API payload. The manifest's SHA-256 batch ID binds the request and local mapping, but does not authenticate a response.
 
 ## Optional API evaluation, separate from this tool
 

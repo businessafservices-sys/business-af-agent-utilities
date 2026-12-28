@@ -120,6 +120,20 @@ The separate `retryGate` reviews an independently verified, complete authorizati
 
 Tested Dec 28, 2026: 49/49 local tests passed, including all eight sequence cases and 24 inserted mismatches; original 21-case merchant planner suite also passed. Synthetic fixture only, not a live paid API test. The API and the published SDK versions remain unchanged; explicit policy on legacy single-provider responses is a separate server-side compatibility consideration.
 
+## Durable restart and duplicate-delivery pilot (no spend)
+
+[SQLite journal](examples/receipt-restart-journal.mjs) · [Nine offline integration tests](examples/receipt-restart-journal.test.mjs). Node.js 24+ with built-in `node:sqlite`; no external dependencies. This is an optional, source-only local **single-transfer** prototype, not the distributed production service.
+
+```sh
+node --test examples/receipt-restart-journal.test.mjs
+```
+
+The journal records immutable expectations, a unique transfer key and one review item per logical request. It uses SQLite WAL, FULL synchronous mode and immediate transactions to persist fee reservations before any separate manual authorization. A new attempt cannot replace an unresolved or settled attempt; repeating an existing attempt ID never grants authorization. Terminal no-charge and settlement records need a caller-verified reference. The journal does not actually verify those payment outcomes. Limits are per logical request, not a global organization budget, and the fixed price estimate must be checked against the real 402 challenge.
+
+Distinct observations are retained and replayed against the initial expectation, identical JSON deliveries are deduplicated, and a late contradiction changes the same review item to hold. At the 100-observation limit the item stays held for manual review. Application errors must be treated as holds; no application should catch an error and continue using a previous candidate as approval. No invoice link or automated posting. Use a dedicated private local filesystem and synthetic data; production encryption, access control, backups/recovery, aggregate budgets, multi-host concurrency and service-level guarantees are not implemented. Never use this prototype to send/sign payments or process confidential data. Caller must authenticate results and reconcile external fee settlement independently.
+
+Tested Dec 28, 2026: 9/9 tests passed, including two separate processes forcibly terminated with SIGKILL after a committed reservation or evidence observation, restart and duplicate delivery, late contradiction, two competing local processes, verified non-charge, immutable requests, cap and overflow. This does not simulate disk failure or a distributed crash. No live API call, new payment, wallet, production configuration, published SDK or price change.
+
 ## Paid integration (explicit opt-in only)
 
 These SDKs do not create wallets, sign, manage secrets, automatically spend, or auto-retry. Use an approved external x402 v2 exact Base EIP-3009 signer. Inspect the live quote, exact serialized request body, merchant, network, price and authorization before signing. The caller supplies the base64 x402 PaymentPayload to `submit` with `authorize=True, max_atomic=30000` (Python) or `{authorize:true,maxAtomic:30000}` (JS) for a 3-cent receipt. **No paid call was made to test this SDK**. The signed path is mock-tested only; the production endpoints previously accepted separately owner-funded Coinbase pilot purchases.

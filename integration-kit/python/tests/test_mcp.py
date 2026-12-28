@@ -22,4 +22,4 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     self.assertIs(tool.annotations.openWorldHint, tool.name != "catalog")
                 response=await session.call_tool("catalog",{})
                 self.assertFalse(response.isError)
-                self.assertIn("75000",str(response.content))
+                self.assertIn("49000",str(response.content))

@@ -94,6 +94,17 @@ The JSON result is suitable for a developer's automation; exit 0 means no detect
 
 Tested December 27, 2026 Arizona time: 17 local deterministic test cases passed, including all counts 0–150 versus a dynamic-programming optimum, simultaneous GET initiation, temporary rate limits, no hidden policy downgrade, exact reference mismatch, source quorum, bounded response size and stale head. Independently refreshed the existing free production probe and head in a browser: two-source reference matched (dRPC/Tenderly; publicnode HTTP 429) and ChainPulse returned a fresh observed block. The new tool's own live transport is not yet independently exercised; its tests use injected mock responses based on observed API shape. No funds moved.
 
+## Recurring merchant reconciliation starter (no spend)
+
+[Integration guide](examples/merchant-reconciliation.md) · [Source](examples/merchant-reconciliation.mjs) · [21-case local tests](examples/merchant-reconciliation.test.mjs).
+
+```sh
+node examples/merchant-reconciliation.mjs demo
+node --test examples/merchant-reconciliation.test.mjs
+```
+
+Use your own independent ledger expectations and durable duplicate history to plan batches of up to five receipts, estimate exact fees and cap the proposed workload. Review results against the original manifest, requiring two-source finalized evidence and exact amount/log matching. Holds are explicit; candidates require human/authorized application review. At full utilization, 100 receipts cost an estimated 0.60 USDC in 20 calls versus 3.00 USDC individually, excluding repeated requests or other fees. No network, signer, payment, file writes or automatic ledger posting. Synthetic demo and tests are offline. GitHub source only; production and registry packages unchanged.
+
 ## Paid integration (explicit opt-in only)
 
 These SDKs do not create wallets, sign, manage secrets, automatically spend, or auto-retry. Use an approved external x402 v2 exact Base EIP-3009 signer. Inspect the live quote, exact serialized request body, merchant, network, price and authorization before signing. The caller supplies the base64 x402 PaymentPayload to `submit` with `authorize=True, max_atomic=30000` (Python) or `{authorize:true,maxAtomic:30000}` (JS) for a 3-cent receipt. **No paid call was made to test this SDK**. The signed path is mock-tested only; the production endpoints previously accepted separately owner-funded Coinbase pilot purchases.

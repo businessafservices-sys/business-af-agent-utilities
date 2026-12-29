@@ -52,3 +52,18 @@ class Tests(unittest.TestCase):
     def test_unknown_route(self):
         with self.assertRaises(KeyError):self.client.prepare("https://evil.invalid",{})
         self.assertEqual(self.calls,[])
+
+    def test_all_revised_pins_and_stale_prices(self):
+        expected = {"receipt":20000,"invoice":20000,"invoice_batch":50000,"clean":20000,"schema":10000,"file":50000,"math":20000,"data":20000,"chain_report":15000,"chain_batch":49000}
+        stale = {"receipt":30000,"invoice":30000,"invoice_batch":100000,"chain_report":20000,"chain_batch":75000}
+        self.assertEqual(set(ROUTES),set(expected))
+        for route, price in expected.items():
+            with self.subTest(route=route):
+                origin,path,_ = ROUTES[route]
+                self.offer["resource"]["url"] = origin+"/v1/"+path
+                self.offer["accepts"][0]["amount"] = str(price)
+                self.assertEqual(self.client.prepare(route,{}).amount_atomic,price)
+                self.assertNotIn("PAYMENT-SIGNATURE",self.calls[-1][3])
+                if route in stale:
+                    self.offer["accepts"][0]["amount"] = str(stale[route])
+                    with self.assertRaises(ValueError): self.client.prepare(route,{})

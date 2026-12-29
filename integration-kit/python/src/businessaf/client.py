@@ -94,7 +94,7 @@ class Client:
         self._lock = Lock()
 
     def _call(self, method, url, data=None, payment=None):
-        headers = {"Accept": "application/json", "User-Agent": "BusinessAF-Agent-SDK/0.1.0 (Python)"}
+        headers = {"Accept": "application/json", "User-Agent": "BusinessAF-Agent-SDK/0.1.1 (Python)"}
         if data is not None:
             headers["Content-Type"] = "application/json"
         if payment is not None:

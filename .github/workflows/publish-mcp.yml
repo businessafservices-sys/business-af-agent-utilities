@@ -14,8 +14,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Require exact public Python runtime and PyPI ownership marker
         run: |
-          curl --fail --silent --show-error https://pypi.org/pypi/businessaf-agent-sdk/0.1.0/json > /tmp/pypi.json
-          python -c 'import json; p=json.load(open("/tmp/pypi.json")); assert "mcp-name: io.github.businessafservices-sys/businessaf-agent-sdk" in p["info"]["description"]; assert p["info"]["version"]=="0.1.0"; assert p["info"]["project_urls"]["Repository"]=="https://github.com/businessafservices-sys/business-af-agent-utilities"'
+          curl --fail --silent --show-error https://pypi.org/pypi/businessaf-agent-sdk/0.1.1/json > /tmp/pypi.json
+          python -c 'import json; p=json.load(open("/tmp/pypi.json")); assert "mcp-name: io.github.businessafservices-sys/businessaf-agent-sdk" in p["info"]["description"]; assert p["info"]["version"]=="0.1.1"; assert p["info"]["project_urls"]["Repository"]=="https://github.com/businessafservices-sys/business-af-agent-utilities"'
       - name: Download verified official publisher
         run: |
           curl --fail --silent --show-error --location https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz -o /tmp/mcp-publisher.tar.gz

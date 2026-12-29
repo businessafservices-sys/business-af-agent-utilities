@@ -28,7 +28,7 @@ On Dec 27, 2026, AgenticRouter independently paid 0.01 native Base USDC for Sche
 | `/v1/data` | 0.02 | Validate fields and duplicate IDs |
 
 
-**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. Existing npm/PyPI/MCP v0.1.0 packages pin earlier prices and will fail closed on changed routes; use the updated GitHub source for current quotes, not the old release. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
+**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. PyPI and the official MCP Registry now have v0.1.1 publicly verified, including the new price pins. npm beta v0.1.0 still pins earlier prices and fails closed on changed routes; use updated GitHub JavaScript source until npm v0.1.1 is published. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
 
 ## Choose the right financial verification or validation API
 
@@ -87,18 +87,21 @@ Questions: businessaf.services@gmail.com. This repository contains public integr
 
 A developer-maintained verifier reported a matching result for our free historical Base reference transfer. [Developer discussion](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1#issuecomment-8111872247). This compares implementations using overlapping RPC infrastructure, not independent cryptographic proof. [New offline transfer-versus-invoice status example](integration-kit/examples/receipt-invoice-status.mjs) separates matched transfer evidence, authoritative quote/order linkage, duplicate detection and human review. Run `node integration-kit/examples/receipt-invoice-status.mjs`; no payment or network requests. This example uses synthetic order data only and does not authenticate ledger contents or establish customer identity or fulfillment.
 
-The current repository MCP source includes explicit read-only, non-destructive, idempotency and open-world annotations for all eight tools, verified over stdio. The already-published 0.1.0 package is unchanged; these are improvements for a future release. M8ven's [trust-index snapshot](https://m8ven.ai/mcp/businessafservices-sys/business-af-agent-utilities) upgraded from Grade C to Grade B (Emerging; Verified Publisher), based on source commit 287e58d read Dec 27, 2026; it is a third-party static code review at a past commit, not an audit or certification of the installed package.
+The current repository MCP source includes explicit read-only, non-destructive, idempotency and open-world annotations for all eight tools, verified over stdio. These annotations are included in the published Python/MCP v0.1.1 release. M8ven's [trust-index snapshot](https://m8ven.ai/mcp/businessafservices-sys/business-af-agent-utilities) upgraded from Grade C to Grade B (Emerging; Verified Publisher), based on source commit 287e58d read Dec 27, 2026; it is a third-party static code review at a past commit, not an audit or certification of the installed package.
 
 [Python, JavaScript and no-spend MCP integration kit](integration-kit/README.md) — free smoke tests, explicit payment safeguards, and ReceiptVerify reconciliation examples.
 
-## Public developer distribution — v0.1.0
+## Public developer distribution — v0.1.1 Python/MCP; v0.1.0 npm beta
 
-- [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.0/) — `python -m pip install businessaf-agent-sdk==0.1.0`
+- [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.1/) — `python -m pip install businessaf-agent-sdk==0.1.1`
 - [JavaScript SDK on npm](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) — `npm install businessaf-agent-sdk@beta` (currently resolves to 0.1.0; pin `@0.1.0` for reproducible installs).
-- [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active v0.1.0; local stdio, free-only tools.
+- [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active/latest v0.1.1; local stdio, free-only tools.
 **Cross-verifier integration:** BIU's developer [reported two no-payment comparisons](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1#issuecomment-8115547926): 1,001,297,861 atomic USDC was `settled / amount-only`; a one-unit mismatch was `rejected`. Their hex log index `0x203` and our decimal `515` identify the same log. [Run the offline comparison adapter](integration-kit/examples/receipt-cross-verifier.mjs) with `node integration-kit/examples/receipt-cross-verifier.mjs` (41 assertions). It preserves `contradictory` provider disagreement separately from `unavailable`, keeps duplicate and invoice-link status separate, and never auto-posts. BIU results are developer-reported, not independently rerun by us, and neither verifier proves a quote/order link or cryptographic finality.
 
 - [MCPRush directory listing](https://mcprush.com/businessafservices-sys/business-af-and-chainpulse-no-spend-mcp) — independently imported local, no-spend MCP server v0.1.0; listing is unclaimed. Directory scanner results are not a security audit or endorsement.
 
 The shared SDK covers both APIs. It does not sign transactions or automatically spend; paid submissions require an external authorized signer and an explicit cap. The MCP server exposes free tools and unsigned quotes only. Public registry availability is not an endorsement, hosted MCP service, customer adoption, or production SLA.
 
+
+
+**Release evidence (December 28, 2026, Arizona):** [PyPI trusted publishing](https://github.com/businessafservices-sys/business-af-agent-utilities/actions/runs/52435237787) and [MCP OIDC publishing](https://github.com/businessafservices-sys/business-af-agent-utilities/actions/runs/52435488926) succeeded. The new PyPI version has provenance for both release files; the official registry reports v0.1.1 active/latest. Source tests: 15 JavaScript, 8 Python/MCP, including all current quote pins and stale-price rejection. No paid calls were made. npm v0.1.1 beta publication remains pending; use source or Python in the meantime.

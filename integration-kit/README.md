@@ -1,11 +1,31 @@
 # Business AF × ChainPulse developer integration kit (0.1.1 beta)
 
+## Run the agent demo
+
+**No install.** [Check a fixed historical USDC receipt](https://business-af-agent-utilities.risskit20.workers.dev/receipt/two-source-probe) and [preview the same transaction on ChainPulse](https://chainpulse-intelligence.risskit20.workers.dev/v1/preview/0x791d72adcb55d50d77970f28a6d60a488e85a82323582fcf4ad97015ed13153f). Only the receipt check evaluates finalized transfer evidence. Neither endpoint proves delivery.
+
+**Node 20+** from a fresh terminal, with Git installed. No npm installation or wallet required.
+
+```sh
+git clone --depth 1 https://github.com/businessafservices-sys/business-af-agent-utilities.git
+cd business-af-agent-utilities
+node integration-kit/examples/agent-recovery.mjs
+```
+
+The [demo](examples/agent-recovery.mjs) runs six offline assertions. A separate matching event goes to order and delivery review. Reused, short, wrong-recipient, unfinalized and wrong-asset events stay on hold. The ledger is synthetic and in memory. For live accounting use durable uniqueness on network, transaction hash and log index plus an authenticated order binding.
+
+Add `--live` for two optional free GET requests using the repository SDK. It stops if the fixed reference does not match. Never re-sign a payment based on a timeout.
+
+**Already using MCP?** With the local server configured, ask your agent to "Run receipt_reference on the fixed public sample. Report the decision and log index. Stop if unavailable. Do not use a wallet or make a purchase." Expect log index 515 on success.
+
+[Send a workflow question](mailto:businessaf.services@gmail.com?subject=Agent%20demo%20feedback) with the scenario and rough monthly count only. Keep keys, signatures and customer records private.
+
 Python and Node.js clients for ten x402 APIs plus a no-spend local MCP server. Built for independent, non-custodial payment reconciliation in autonomous workflows. These are public beta packages, not a hosted MCP service or production guarantee.
 
 ## Public developer distribution — v0.1.1 Python/MCP; v0.1.0 npm beta
 
 - [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.1/) — `python -m pip install businessaf-agent-sdk==0.1.1`
-- [JavaScript SDK on npm](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) — `npm install businessaf-agent-sdk@beta` (currently resolves to 0.1.0; pin `@0.1.0` for reproducible installs).
+- [JavaScript source with updated price checks](https://github.com/businessafservices-sys/business-af-agent-utilities/tree/main/integration-kit/javascript) — use this for current quotes. The [older npm beta 0.1.0](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) rejects changed prices. Keep the safeguards enabled.
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active/latest v0.1.1; local stdio, free-only tools.
 
 The shared SDK covers both APIs. It does not sign transactions or automatically spend; paid submissions require an external authorized signer and an explicit cap. The MCP server exposes free tools and unsigned quotes only. Public registry availability is not an endorsement, hosted MCP service, customer adoption, or production SLA.

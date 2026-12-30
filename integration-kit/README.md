@@ -33,6 +33,10 @@ The shared SDK covers both APIs. It does not sign transactions or automatically 
 
 **Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. PyPI and the official MCP Registry now have v0.1.1 publicly verified, including the new price pins. npm beta v0.1.0 still pins earlier prices and fails closed on changed routes; use updated GitHub JavaScript source until npm v0.1.1 is published. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
 
+## Check discovery before routing a buyer
+
+Run `node integration-kit/examples/catalog-check.mjs` from the repository root for offline checks. Add `--live` for two free public GETs. The [catalog checker](examples/catalog-check.mjs) compares ten route declarations to this repository's expected price, asset, recipient and network. It does not verify third-party availability or settle a payment. If an intermediary shows different terms, stop and ask it to refresh. Never override a rejected quote.
+
 ## Install from GitHub
 
 ```sh

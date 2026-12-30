@@ -6,6 +6,26 @@
 
 **[Public trust and verification center](docs/trust-and-verification.md)** — independently funded delivery records, free reproducible probes, developer verification, known service limits and outstanding enterprise assurance. No implied certification or partnership.
 
+## Paid but no result?
+
+[Open a free two-source receipt check](https://business-af-agent-utilities.risskit20.workers.dev/receipt/two-source-probe) · [Try the offline merchant example](integration-kit/examples/merchant-reconciliation.md)
+
+No wallet or signup needed for this example. It checks one fixed public transfer on Base. Look for `charge: 0`, `verified: true` and `matched_finalized`. The reference event has log index 515. If providers disagree or evidence is unavailable, keep the case open.
+
+**What would you do with a customer ticket?** Suppose your ledger expects 12.50 native USDC (12,500,000 atomic units). These are illustrative outcomes, separate from the public example.
+
+| What you find | Next action for the merchant |
+|---|---|
+| Sender, recipient and amount match, but the API response was lost | Look up the original request and delivery log. Recover the stored result if authorized. Never charge again just because the response is missing. |
+| The same network, transaction hash and log index already credited another order | Hold the second credit for review. Enforce uniqueness in your ledger across requests. Different logs in one transaction can represent separate payments. |
+| The amount is 12.05 USDC or the recipient differs | Leave the order unresolved. Compare against the original order record before deciding on fulfillment. |
+
+ReceiptVerify checks the transfer. Only your system can bind it to an order and decide whether delivery or a refund is due. Two RPC endpoints can share infrastructure.
+
+**Try this on your workflow.** [Request a synthetic walkthrough](mailto:businessaf.services@gmail.com?subject=ReceiptVerify%20walkthrough&body=Workflow%20%28checkout%2C%20API%2C%20payout%29%3A%20%0AApproximate%20exceptions%20per%20month%3A%20). Include only the workflow and approximate monthly exception count. Keep customer data, keys and signatures private. [Self-service pricing and limits](docs/recurring-verification.md) start at 0.02 USDC per authorized call for one to five transfers.
+
+## Developer evaluation
+
 **Building an agent or payment workflow?** [Join our free five-minute developer evaluation](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1). No wallet, signup, payment, or confidential data required for the reference exercise. We are seeking five independent evaluators and candid integration feedback.
 
 **Invoice automation:** at the advertised $0.05 per 25-invoice full batch, 1,000 invoices cost $2 in API calls (40 batches). A $50 discrepancy, if detected and prevented, would cover the API charge for 25,000 invoices at that utilization; detection and recovery are not guaranteed. [Try a synthetic invoice-batch demo free](https://business-af-agent-utilities.risskit20.workers.dev/demo/batch).

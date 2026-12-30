@@ -13,7 +13,7 @@ node examples/merchant-reconciliation.mjs plan ledger.json 600000
 node examples/merchant-reconciliation.mjs review ledger.json 600000 responses.json
 ```
 
-The demo is entirely synthetic, including its RPC names and block hashes: nine input rows, six scheduled checks in two batches at an estimated 0.06 USDC, five candidates for human review, four held (a duplicate pair, a previously reviewed transfer, and a one-atomic-unit amount mismatch). No payment is made. Exit 0 means no detected hold (or demo output), 2 means holds or budget deferrals, and 1 means invalid input or a local failure. JSON is printed to stdout.
+The demo is entirely synthetic, including its RPC names and block hashes: nine input rows, six scheduled checks in two batches at an estimated 0.04 USDC, five candidates for human review, four held (a duplicate pair, a previously reviewed transfer, and a one-atomic-unit amount mismatch). No payment is made. Exit 0 means no detected hold (or demo output), 2 means holds or budget deferrals, and 1 means invalid input or a local failure. JSON is printed to stdout.
 
 ## Connect your own ledger
 
@@ -24,7 +24,7 @@ Supply a JSON object with:
 
 Keep the expected payer, recipient, amount and order linkage from a source independent of the receipt under review. Do not populate the expected values from the same report you are trying to verify. Do not send confidential data in the pilot.
 
-The plan sorts eligible records deterministically, holds duplicate or malformed inputs, and batches at most five transfers per request. At the advertised 0.02 USDC per call, 100 valid distinct receipts require 20 calls (0.40 USDC), versus 100 separate calls (2.00 USDC), excluding extra fees or repeated requests. A budget of 400000 atomic USDC estimates 0.60 USDC; it does **not** authorize payment. Local order IDs stay outside the API payload. The manifest's SHA-256 batch ID binds the request and local mapping, but does not authenticate a response.
+The plan sorts eligible records deterministically, holds duplicate or malformed inputs, and batches at most five transfers per request. At the advertised 0.02 USDC per call, 100 valid distinct receipts require 20 calls (0.40 USDC), versus 100 separate calls (2.00 USDC), excluding extra fees or repeated requests. A budget of 400000 atomic USDC is a 0.40 USDC ceiling (one million atomic units = 1 USDC); it does **not** authorize payment. Local order IDs stay outside the API payload. The manifest's SHA-256 batch ID binds the request and local mapping, but does not authenticate a response.
 
 ## Optional API evaluation, separate from this tool
 
@@ -36,6 +36,6 @@ Provide a local `responses.json` array containing objects with `batch_id` (from 
 
 Candidates require human/authorized application review and a durable transactional unique constraint on chain + transaction hash + log index AND the local order ID. Reserve the relevant keys atomically before committing, reconcile authoritative records, independently authenticate responses, retain evidence and fee receipts, and handle concurrency/retries in your own system. The starter never posts, reserves, authorizes or pays. Its local offline tests do not establish live API settlement, uptime, audit certification, identity, sanctions compliance or fulfillment.
 
-Validated Dec 27, 2026: 21 deterministic local tests passed, including 100-record cost, count boundaries, duplicate collisions, prior-reviewed records, strict amount/log matching, source quorum, malformed/missing results, and mixed-batch holds. Source-only preview: registry SDK packages and production APIs remain unchanged.
+Revalidated Dec 30, 2026: 21/21 deterministic local tests passed at the current 20,000-atomic price pin, including 100-record cost, count boundaries, duplicate collisions, prior-reviewed records, strict amount/log matching, source quorum, malformed/missing results, and mixed-batch holds. Source-only example; the Python/MCP v0.1.1 release uses current price pins, while npm beta v0.1.0 retains historical pins. This test does not exercise a paid API call or change production.
 
 [Source](merchant-reconciliation.mjs) · [Tests](merchant-reconciliation.test.mjs) · [ReceiptVerify integration and evidence](../../docs/receiptverify-integration-and-evidence.md)

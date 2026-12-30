@@ -1,5 +1,7 @@
 # Business AF Agent Utilities
 
+**[Run the no-wallet agent demo](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/integration-kit/README.md#run-the-agent-demo)** · Six simulated payment exceptions and two optional free public lookups. No npm install. [Try the free two-source receipt check](https://business-af-agent-utilities.risskit20.workers.dev/receipt/two-source-probe)
+
 [![M8ven Score](https://m8ven.ai/badge/mcp/businessafservices-sys-business-af-agent-utilities-uty3p9?v=a0ff63fc6dca55efe3a77a7214ddfb96)](https://m8ven.ai/mcp/businessafservices-sys-business-af-agent-utilities-uty3p9?s=readme)
 
 **Verify a USDC transfer on Base and reconcile autonomous AI payment receipts.** ReceiptVerify AF is our flagship non-custodial Base USDC reconciliation API, backed by seven additional pay-per-call validation tools. [Integration guide and settlement evidence](docs/receiptverify-integration-and-evidence.md). [Live API](https://business-af-agent-utilities.risskit20.workers.dev/) · [OpenAPI](https://business-af-agent-utilities.risskit20.workers.dev/openapi.json) · [Agent guide](https://business-af-agent-utilities.risskit20.workers.dev/llms.txt).
@@ -114,7 +116,7 @@ The current repository MCP source includes explicit read-only, non-destructive, 
 ## Public developer distribution — v0.1.1 Python/MCP; v0.1.0 npm beta
 
 - [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.1/) — `python -m pip install businessaf-agent-sdk==0.1.1`
-- [JavaScript SDK on npm](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) — `npm install businessaf-agent-sdk@beta` (currently resolves to 0.1.0; pin `@0.1.0` for reproducible installs).
+- [JavaScript source with updated price checks](https://github.com/businessafservices-sys/business-af-agent-utilities/tree/main/integration-kit/javascript) — use this for current quotes. The [older npm beta 0.1.0](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) rejects changed prices. Keep the safeguards enabled.
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active/latest v0.1.1; local stdio, free-only tools.
 **Cross-verifier integration:** BIU's developer [reported two no-payment comparisons](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1#issuecomment-8115547926): 1,001,297,861 atomic USDC was `settled / amount-only`; a one-unit mismatch was `rejected`. Their hex log index `0x203` and our decimal `515` identify the same log. [Run the offline comparison adapter](integration-kit/examples/receipt-cross-verifier.mjs) with `node integration-kit/examples/receipt-cross-verifier.mjs` (41 assertions). It preserves `contradictory` provider disagreement separately from `unavailable`, keeps duplicate and invoice-link status separate, and never auto-posts. BIU results are developer-reported, not independently rerun by us, and neither verifier proves a quote/order link or cryptographic finality.
 

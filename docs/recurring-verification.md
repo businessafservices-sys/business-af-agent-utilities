@@ -15,7 +15,7 @@ Each ReceiptVerify request costs 0.02 USDC, or 0.004 per transfer when five are 
 ## Integrate without waiting for a quote
 
 1. Check [free reference](https://business-af-agent-utilities.risskit20.workers.dev/receipt/probe), [two-source reference](https://business-af-agent-utilities.risskit20.workers.dev/receipt/two-source-probe) and [OpenAPI](https://business-af-agent-utilities.risskit20.workers.dev/openapi.json).
-2. Run the [offline merchant reconciliation planner](../integration-kit/examples/merchant-reconciliation.md) and [workload readiness planner](../integration-kit/README.md#workflow-readiness-and-exact-cost-planning-new-no-spend) with synthetic/independently recorded data and your own authorized budget. Use Python SDK v0.1.1 or the current GitHub JavaScript source for revised price pins. npm beta v0.1.0 still pins former prices and fails closed; the local MCP v0.1.1 provides free-only tools.
+2. Run the [offline merchant reconciliation planner](../integration-kit/examples/merchant-reconciliation.md) and [workload readiness planner](../integration-kit/README.md#workflow-readiness-and-exact-cost-planning-new-no-spend) with synthetic/independently recorded data and your own authorized budget. Use Python SDK v0.1.1 or npm SDK v0.1.1 beta for revised price pins; the local MCP v0.1.1 provides free-only tools.
 3. Set a durable daily/monthly application spend cap and verify the live quote before each separate payment authorization. The external x402 client handles signing under explicit customer policy; the SDK and MCP server cannot sign or auto-spend. Do not sign a replacement while a payment is uncertain. Keep completed receipt and deduplication records before posting.
 
 ## A practical pilot: exception reconciliation, not another payment stack

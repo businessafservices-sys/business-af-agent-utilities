@@ -1,5 +1,7 @@
 # Business AF Agent Utilities
 
+**[Verify a payment for 0.02 USDC (1–5 receipts)](#integration-recipe-recurring-x402-payment-reconciliation)** · [Free historical reference](https://business-af-agent-utilities.risskit20.workers.dev/receipt/two-source-probe) · [Current x402 catalog](https://business-af-agent-utilities.risskit20.workers.dev/.well-known/x402)
+
 **[Run the no-wallet agent demo](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/integration-kit/README.md#run-the-agent-demo)** · Six simulated payment exceptions and two optional free public lookups. No npm install. [Try the free two-source receipt check](https://business-af-agent-utilities.risskit20.workers.dev/receipt/two-source-probe)
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/businessafservices-sys-business-af-agent-utilities-uty3p9?v=a0ff63fc6dca55efe3a77a7214ddfb96)](https://m8ven.ai/mcp/businessafservices-sys-business-af-agent-utilities-uty3p9?s=readme)
@@ -50,7 +52,7 @@ On Dec 27, 2026, AgenticRouter independently paid 0.01 native Base USDC for Sche
 | `/v1/data` | 0.02 | Validate fields and duplicate IDs |
 
 
-**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. PyPI and the official MCP Registry now have v0.1.1 publicly verified, including the new price pins. npm beta v0.1.1 is published and independently verified with the updated price pins. Install the beta or pin v0.1.1; the default latest tag remains at v0.1.0. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
+**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. PyPI and the official MCP Registry now have v0.1.1 publicly verified, including the new price pins. npm beta v0.1.1 is published and independently verified with the updated price pins. Install the beta or pin v0.1.1; the default latest tag remains at v0.1.0. No new paid settlement test after this pricing change. On Dec 31, Agent402 support confirmed its router can purchase all ten updated routes; the separate AgenticRouter price refresh is still pending. This is routing eligibility, not a sale or guarantee of traffic.
 
 ## Choose the right financial verification or validation API
 
@@ -62,7 +64,7 @@ On Dec 27, 2026, AgenticRouter independently paid 0.01 native Base USDC for Sche
 
 ## Machine-readable marketplace discovery
 
-[Agent402 seller index](https://agent402.tools/api/index?seller=business-af-agent-utilities.risskit20.workers.dev) reports all eight paid routes and their current routing verdicts. Its low-price, unproven execution lane may let an authorized buyer use individual checks before the standard settlement-history threshold has been met. Check the live index for eligibility; marketplace indexing is not a partnership, endorsement, or proof of customer sales. For repeat workflows, the direct API remains available at the prices above.
+[Agent402 seller index](https://agent402.tools/api/index?seller=business-af-agent-utilities.risskit20.workers.dev) lists our eight paid routes. On Dec 31, 2026, Agent402 support confirmed all eight are purchasable at the current prices, including ReceiptVerify at 0.02 USDC and invoice batch at 0.05 USDC. Its `settlement_required` status refers to proven-seller qualification, not a purchase blocker. Check the live index for eligibility; marketplace indexing is not a partnership, endorsement, or proof of customer sales. For repeat workflows, the direct API remains available at the prices above.
 
 ## Start without spending
 
@@ -80,6 +82,8 @@ Use the free `/agent/match`, `/preflight/{id}`, and `/plan/invoices` helpers to 
 
 **[Recurring verification pricing and self-service integration](docs/recurring-verification.md)** — at full batch utilization, 1,000 finalized transfer checks cost 4 USDC, 10,000 cost 40 USDC. No upfront subscription or negotiation required for current x402 calls; higher volumes are subject to evaluation. Prepaid/monthly billing is not yet offered.
 
+**[Equal transfers and missing results: offline exception cases](integration-kit/examples/ambiguous-receipts.mjs)** — independently reported developer feedback led to 11 new synthetic cases, all passed locally. Equal-amount transfers may have distinct log indices; conflicting claims hold both orders and the result-digest check remains separate from payment evidence. No purchases, fulfillment or production changes.
+
 **[Recurring merchant reconciliation starter](integration-kit/examples/merchant-reconciliation.md)** — plan a queue of expected transfers, batch up to five per call, cap estimated fees, reject duplicates, and hold incomplete/mismatched evidence for human review. Try the no-spend synthetic demo and 21-case test suite. At full batch utilization, 100 receipts cost an estimated 0.40 USDC in 20 calls. Source-only; no automatic payments or posting.
 
 For a platform that already receives payment receipts, use this as a separate check before marking a payment reconciled. Keep a local ledger of expected payer, recipient, token and amount; do not infer the expected values from the transaction being checked.
@@ -93,8 +97,8 @@ For a platform that already receives payment receipts, use this as a separate ch
 # Free: inspect the supported input contract
 npx agentcash@latest check https://business-af-agent-utilities.risskit20.workers.dev/v1/receipt
 # Optional: only if you approve a $0.02 USDC payment
-npx agentcash@latest fetch https://business-af-agent-utilities.risskit20.workers.dev/v1/receipt \\
-  -m POST -b '{"payments":[{"tx_hash":"0x791d72adcb55d50d77970f28a6d60a488e85a82323582fcf4ad97015ed13153f","payer":"0x1601843c5e9bc251a3272907010afa41fa18347e","recipient":"0x8f10b468b06c6fd214b65f87778827f7d113f996","amount_base_units":"1001297861"}]}' \\
+npx agentcash@latest fetch https://business-af-agent-utilities.risskit20.workers.dev/v1/receipt \
+  -m POST -b '{"payments":[{"tx_hash":"0x791d72adcb55d50d77970f28a6d60a488e85a82323582fcf4ad97015ed13153f","payer":"0x1601843c5e9bc251a3272907010afa41fa18347e","recipient":"0x8f10b468b06c6fd214b65f87778827f7d113f996","amount_base_units":"1001297861"}]}' \
   --payment-protocol x402 --payment-network base --max-amount 0.02
 ```
 
@@ -120,7 +124,8 @@ The current repository MCP source includes explicit read-only, non-destructive, 
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active/latest v0.1.1; local stdio, free-only tools.
 **Cross-verifier integration:** BIU's developer [reported two no-payment comparisons](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1#issuecomment-8115547926): 1,001,297,861 atomic USDC was `settled / amount-only`; a one-unit mismatch was `rejected`. Their hex log index `0x203` and our decimal `515` identify the same log. [Run the offline comparison adapter](integration-kit/examples/receipt-cross-verifier.mjs) with `node integration-kit/examples/receipt-cross-verifier.mjs` (41 assertions). It preserves `contradictory` provider disagreement separately from `unavailable`, keeps duplicate and invoice-link status separate, and never auto-posts. BIU results are developer-reported, not independently rerun by us, and neither verifier proves a quote/order link or cryptographic finality.
 
-- [MCPRush directory listing](https://mcprush.com/businessafservices-sys/business-af-and-chainpulse-no-spend-mcp) — independently imported local, no-spend MCP server v0.1.0; listing is unclaimed. Directory scanner results are not a security audit or endorsement.
+- [MCPRush directory listing](https://mcprush.com/businessafservices-sys/business-af-and-chainpulse-no-spend-mcp) — independently imported local, no-spend MCP server v0.1.1 (refresh confirmed by MCPRush Dec 31); listing is unclaimed. Directory scanner results are not a security audit or endorsement.
+- [Agents Index](https://agentsindex.org/agents/io-github-businessafservices-sys-businessaf-agent-sdk/) — free, reviewed local MCP listing v0.1.1; ownership badge pending. No hosted wallet or payment access.
 
 The shared SDK covers both APIs. It does not sign transactions or automatically spend; paid submissions require an external authorized signer and an explicit cap. The MCP server exposes free tools and unsigned quotes only. Public registry availability is not an endorsement, hosted MCP service, customer adoption, or production SLA.
 

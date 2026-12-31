@@ -50,7 +50,7 @@ On Dec 27, 2026, AgenticRouter independently paid 0.01 native Base USDC for Sche
 | `/v1/data` | 0.02 | Validate fields and duplicate IDs |
 
 
-**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. PyPI and the official MCP Registry now have v0.1.1 publicly verified, including the new price pins. npm beta v0.1.0 still pins earlier prices and fails closed on changed routes; use updated GitHub JavaScript source until npm v0.1.1 is published. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
+**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. PyPI and the official MCP Registry now have v0.1.1 publicly verified, including the new price pins. npm beta v0.1.1 is published and independently verified with the updated price pins. Install the beta or pin v0.1.1; the default latest tag remains at v0.1.0. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
 
 ## Choose the right financial verification or validation API
 
@@ -113,10 +113,10 @@ The current repository MCP source includes explicit read-only, non-destructive, 
 
 [Python, JavaScript and no-spend MCP integration kit](integration-kit/README.md) — free smoke tests, explicit payment safeguards, and ReceiptVerify reconciliation examples.
 
-## Public developer distribution — v0.1.1 Python/MCP; v0.1.0 npm beta
+## Public developer distribution — v0.1.1 Python/MCP/npm beta
 
 - [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.1/) — `python -m pip install businessaf-agent-sdk==0.1.1`
-- [JavaScript source with updated price checks](https://github.com/businessafservices-sys/business-af-agent-utilities/tree/main/integration-kit/javascript) — use this for current quotes. The [older npm beta 0.1.0](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) rejects changed prices. Keep the safeguards enabled.
+- [JavaScript SDK on npm](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.1) — `npm install businessaf-agent-sdk@0.1.1` (or `@beta`). Default `latest` remains 0.1.0. Keep the payment safeguards enabled.
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active/latest v0.1.1; local stdio, free-only tools.
 **Cross-verifier integration:** BIU's developer [reported two no-payment comparisons](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1#issuecomment-8115547926): 1,001,297,861 atomic USDC was `settled / amount-only`; a one-unit mismatch was `rejected`. Their hex log index `0x203` and our decimal `515` identify the same log. [Run the offline comparison adapter](integration-kit/examples/receipt-cross-verifier.mjs) with `node integration-kit/examples/receipt-cross-verifier.mjs` (41 assertions). It preserves `contradictory` provider disagreement separately from `unavailable`, keeps duplicate and invoice-link status separate, and never auto-posts. BIU results are developer-reported, not independently rerun by us, and neither verifier proves a quote/order link or cryptographic finality.
 
@@ -126,4 +126,4 @@ The shared SDK covers both APIs. It does not sign transactions or automatically 
 
 
 
-**Release evidence (December 28, 2026, Arizona):** [PyPI trusted publishing](https://github.com/businessafservices-sys/business-af-agent-utilities/actions/runs/52435237787) and [MCP OIDC publishing](https://github.com/businessafservices-sys/business-af-agent-utilities/actions/runs/52435488926) succeeded. The new PyPI version has provenance for both release files; the official registry reports v0.1.1 active/latest. Source tests: 15 JavaScript, 8 Python/MCP, including all current quote pins and stale-price rejection. No paid calls were made. npm v0.1.1 beta publication remains pending; use source or Python in the meantime.
+**Release evidence (December 28, 2026, Arizona):** [PyPI trusted publishing](https://github.com/businessafservices-sys/business-af-agent-utilities/actions/runs/52435237787) and [MCP OIDC publishing](https://github.com/businessafservices-sys/business-af-agent-utilities/actions/runs/52435488926) succeeded. The new PyPI version has provenance for both release files; the official registry reports v0.1.1 active/latest. Source tests: 15 JavaScript, 8 Python/MCP, including all current quote pins and stale-price rejection. No paid calls were made. On December 30, 2026 (Arizona), npm v0.1.1 beta was published; public SHA-512 matched the tested archive and all 15 tests passed after a clean public install. No paid calls.

@@ -22,16 +22,16 @@ Add `--live` for two optional free GET requests using the repository SDK. It sto
 
 Python and Node.js clients for ten x402 APIs plus a no-spend local MCP server. Built for independent, non-custodial payment reconciliation in autonomous workflows. These are public beta packages, not a hosted MCP service or production guarantee.
 
-## Public developer distribution — v0.1.1 Python/MCP; v0.1.0 npm beta
+## Public developer distribution — v0.1.1 Python/MCP/npm beta
 
 - [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.1/) — `python -m pip install businessaf-agent-sdk==0.1.1`
-- [JavaScript source with updated price checks](https://github.com/businessafservices-sys/business-af-agent-utilities/tree/main/integration-kit/javascript) — use this for current quotes. The [older npm beta 0.1.0](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) rejects changed prices. Keep the safeguards enabled.
+- [JavaScript SDK on npm](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.1) — `npm install businessaf-agent-sdk@0.1.1` (or `@beta`). Default `latest` remains 0.1.0. Keep the payment safeguards enabled.
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active/latest v0.1.1; local stdio, free-only tools.
 
 The shared SDK covers both APIs. It does not sign transactions or automatically spend; paid submissions require an external authorized signer and an explicit cap. The MCP server exposes free tools and unsigned quotes only. Public registry availability is not an endorsement, hosted MCP service, customer adoption, or production SLA.
 
 
-**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. PyPI and the official MCP Registry now have v0.1.1 publicly verified, including the new price pins. npm beta v0.1.0 still pins earlier prices and fails closed on changed routes; use updated GitHub JavaScript source until npm v0.1.1 is published. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
+**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. PyPI and the official MCP Registry now have v0.1.1 publicly verified, including the new price pins. npm beta v0.1.1 is published and independently verified with the updated price pins. Install the beta or pin v0.1.1; the default latest tag remains at v0.1.0. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
 
 ## Check discovery before routing a buyer
 
@@ -51,7 +51,7 @@ python -m pip install './python[mcp]'
 cd javascript && npm test && cd ..
 ```
 
-Python can also be installed with `pip install 'git+https://github.com/businessafservices-sys/business-af-agent-utilities.git#subdirectory=integration-kit/python'`; pin a commit for production evaluation. JavaScript can be imported directly or installed from the local javascript directory. The Python distribution is available at version 0.1.1; the JavaScript npm beta remains at version 0.1.0. Use source JavaScript for revised prices.
+Python can also be installed with `pip install 'git+https://github.com/businessafservices-sys/business-af-agent-utilities.git#subdirectory=integration-kit/python'`; pin a commit for production evaluation. JavaScript can be imported directly or installed from the local javascript directory. The Python distribution is available at version 0.1.1; the JavaScript npm beta is also v0.1.1. Install that exact version for revised prices.
 
 ## Start free (no wallet needed)
 
@@ -215,7 +215,7 @@ MCP tests require the optional MCP dependency. Test suites mock signed settlemen
 
 ## Registry verification and maintenance
 
-The Python distribution includes its MCP runtime dependency and executable alias `businessaf-agent-sdk`; the registry manifest is `server.json`. PyPI and the official MCP Registry were independently checked for v0.1.1 on December 28 Arizona time; the npm beta was previously independently checked at v0.1.0. The npm package integrity was independently verified against the tested release archive; maintainer `businessaf` and fresh-install JavaScript tests (5/5) were verified. All 11 free live SDK smoke checks passed, including the single- and two-source receipt probes, preflight, both OpenAPI descriptions, ChainPulse head and preview, and unsigned receipt/report quotes. No paid API call was made in this verification. Any future publication must use the authenticated maintainer and approved release workflow, not an automatic republish.
+The Python distribution includes its MCP runtime dependency and executable alias `businessaf-agent-sdk`; the registry manifest is `server.json`. PyPI and the official MCP Registry were independently checked for v0.1.1 on December 28 Arizona time; the earlier npm beta v0.1.0 was independently checked before the December 30 v0.1.1 update. The npm package integrity was independently verified against the tested release archive; maintainer `businessaf` and fresh-install JavaScript tests (5/5) were verified. All 11 free live SDK smoke checks passed, including the single- and two-source receipt probes, preflight, both OpenAPI descriptions, ChainPulse head and preview, and unsigned receipt/report quotes. No paid API call was made in this verification. Any future publication must use the authenticated maintainer and approved release workflow, not an automatic republish.
 
 
-**Release evidence (December 28, 2026, Arizona):** [PyPI trusted publishing](https://github.com/businessafservices-sys/business-af-agent-utilities/actions/runs/52435237787) and [MCP OIDC publishing](https://github.com/businessafservices-sys/business-af-agent-utilities/actions/runs/52435488926) succeeded. The new PyPI version has provenance for both release files; the official registry reports v0.1.1 active/latest. Source tests: 15 JavaScript, 8 Python/MCP, including all current quote pins and stale-price rejection. No paid calls were made. npm v0.1.1 beta publication remains pending; use source or Python in the meantime.
+**Release evidence (December 28, 2026, Arizona):** [PyPI trusted publishing](https://github.com/businessafservices-sys/business-af-agent-utilities/actions/runs/52435237787) and [MCP OIDC publishing](https://github.com/businessafservices-sys/business-af-agent-utilities/actions/runs/52435488926) succeeded. The new PyPI version has provenance for both release files; the official registry reports v0.1.1 active/latest. Source tests: 15 JavaScript, 8 Python/MCP, including all current quote pins and stale-price rejection. No paid calls were made. On December 30, 2026 (Arizona), npm v0.1.1 beta was published; public SHA-512 matched the tested archive and all 15 tests passed after a clean public install. No paid calls.

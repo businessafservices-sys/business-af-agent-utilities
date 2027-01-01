@@ -1,5 +1,7 @@
 # Business AF Agent Utilities
 
+<!-- Agents Index public publisher-ownership proof: ba-agentsindex-20261231 -->
+
 **[Verify a payment for 0.02 USDC (1–5 receipts)](#integration-recipe-recurring-x402-payment-reconciliation)** · [Free historical reference](https://business-af-agent-utilities.risskit20.workers.dev/receipt/two-source-probe) · [Current x402 catalog](https://business-af-agent-utilities.risskit20.workers.dev/.well-known/x402)
 
 **[Run the no-wallet agent demo](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/integration-kit/README.md#run-the-agent-demo)** · Six simulated payment exceptions and two optional free public lookups. No npm install. [Try the free two-source receipt check](https://business-af-agent-utilities.risskit20.workers.dev/receipt/two-source-probe)

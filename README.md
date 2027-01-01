@@ -12,6 +12,10 @@
 
 **[Public trust and verification center](docs/trust-and-verification.md)** — independently funded delivery records, free reproducible probes, developer verification, known service limits and outstanding enterprise assurance. No implied certification or partnership.
 
+## Fee-split settlement review (offline)
+
+[Run the synthetic three-leg reconciliation fixture](integration-kit/examples/fee-split-review.mjs) with `node integration-kit/examples/fee-split-review.mjs` (12 deterministic checks). It compares independently expected gross, net and fee transfers, holds ambiguous or mismatched evidence, and does not contact a chain, validate facilitator-specific events, authorize payment, or establish fulfillment. It supports synthetic Base and Base Sepolia inputs; the live ReceiptVerify API remains Base mainnet only. [Agent402 buyer request board](https://agent402.tools/marketplace/requests) is another free discovery channel; listing does not guarantee demand.
+
 ## Paid but no result?
 
 [Open a free two-source receipt check](https://business-af-agent-utilities.risskit20.workers.dev/receipt/two-source-probe) · [Try the offline merchant example](integration-kit/examples/merchant-reconciliation.md)
@@ -127,7 +131,7 @@ The current repository MCP source includes explicit read-only, non-destructive, 
 **Cross-verifier integration:** BIU's developer [reported two no-payment comparisons](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1#issuecomment-8115547926): 1,001,297,861 atomic USDC was `settled / amount-only`; a one-unit mismatch was `rejected`. Their hex log index `0x203` and our decimal `515` identify the same log. [Run the offline comparison adapter](integration-kit/examples/receipt-cross-verifier.mjs) with `node integration-kit/examples/receipt-cross-verifier.mjs` (41 assertions). It preserves `contradictory` provider disagreement separately from `unavailable`, keeps duplicate and invoice-link status separate, and never auto-posts. BIU results are developer-reported, not independently rerun by us, and neither verifier proves a quote/order link or cryptographic finality.
 
 - [MCPRush directory listing](https://mcprush.com/businessafservices-sys/business-af-and-chainpulse-no-spend-mcp) — independently imported local, no-spend MCP server v0.1.1 (refresh confirmed by MCPRush Dec 31); listing is unclaimed. Directory scanner results are not a security audit or endorsement.
-- [Agents Index](https://agentsindex.org/agents/io-github-businessafservices-sys-businessaf-agent-sdk/) — free, reviewed local MCP listing v0.1.1; ownership badge pending. No hosted wallet or payment access.
+- [Agents Index](https://agentsindex.org/agents/io-github-businessafservices-sys-businessaf-agent-sdk/) — free, reviewed local MCP listing v0.1.1; ownership proof submitted; badge activation pending. No hosted wallet or payment access.
 
 The shared SDK covers both APIs. It does not sign transactions or automatically spend; paid submissions require an external authorized signer and an explicit cap. The MCP server exposes free tools and unsigned quotes only. Public registry availability is not an endorsement, hosted MCP service, customer adoption, or production SLA.
 
